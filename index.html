@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Perawatan Jaringan Komputer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        .network-cable {
+            stroke-dasharray: 10;
+            animation: dash 2s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -20; }
+        }
+        .wifi-wave {
+            animation: wifiPulse 1.5s ease-in-out infinite;
+        }
+        @keyframes wifiPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 min-h-screen text-white">
+    <!-- Navigation -->
+    <nav class="bg-black bg-opacity-30 backdrop-blur-md p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-cyan-400">🌐 Network Care Simulator</h1>
+            <div class="flex space-x-4">
+                <button onclick="showPage('materi')" class="nav-btn bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition-all">📚 Materi</button>
+                <button onclick="showPage('simulasi')" class="nav-btn bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition-all">🔧 Simulasi</button>
+                <button onclick="showPage('quiz')" class="nav-btn bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition-all">📝 Quiz</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Halaman Materi -->
+    <div id="materi" class="page-content container mx-auto p-6">
+        <div class="fade-in">
+            <h2 class="text-4xl font-bold text-center mb-8 text-cyan-400">📚 Materi Perawatan Jaringan Komputer</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Jaringan Kabel -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-cyan-400">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">🔌 Perawatan Jaringan Kabel</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">1. Pemeriksaan Fisik Kabel</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Periksa kabel dari kerusakan fisik (bengkok, terjepit, terpotong)</li>
+                                <li>Pastikan konektor RJ45 tidak longgar atau rusak</li>
+                                <li>Cek kabel power untuk perangkat aktif</li>
+                                <li>Periksa grounding yang baik pada rack server</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">2. Testing Konektivitas</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Gunakan cable tester untuk mengecek kontinuitas</li>
+                                <li>Test ping untuk mengecek koneksi end-to-end</li>
+                                <li>Periksa LED indicator pada switch/hub</li>
+                                <li>Monitor traffic dengan network analyzer</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">3. Perawatan Switch & Hub</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Bersihkan debu secara berkala</li>
+                                <li>Periksa suhu operasional</li>
+                                <li>Update firmware secara rutin</li>
+                                <li>Backup konfigurasi switch</li>
+                                <li>Monitor port utilization</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">4. Troubleshooting Umum</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>No Link: Periksa kabel, port, dan konfigurasi</li>
+                                <li>Slow Connection: Cek duplex mismatch, collision</li>
+                                <li>Intermittent Connection: Periksa kabel longgar</li>
+                                <li>Broadcast Storm: Monitor traffic dan isolasi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jaringan Nirkabel -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-green-400">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">📡 Perawatan Jaringan Nirkabel</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-green-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">1. Optimasi Sinyal WiFi</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Posisikan access point di lokasi strategis</li>
+                                <li>Hindari interferensi dari perangkat elektronik</li>
+                                <li>Gunakan channel yang tidak overlap (1, 6, 11)</li>
+                                <li>Sesuaikan power output sesuai coverage area</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-green-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">2. Keamanan Wireless</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Gunakan enkripsi WPA3 atau minimal WPA2</li>
+                                <li>Ganti password default secara berkala</li>
+                                <li>Disable WPS jika tidak diperlukan</li>
+                                <li>Enable MAC address filtering</li>
+                                <li>Sembunyikan SSID untuk jaringan sensitif</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-green-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">3. Monitoring & Maintenance</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Monitor signal strength dan quality</li>
+                                <li>Periksa log access point secara rutin</li>
+                                <li>Update firmware access point</li>
+                                <li>Bersihkan antena dari debu dan kotoran</li>
+                                <li>Cek suhu operasional perangkat</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-green-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-lg mb-2">4. Troubleshooting WiFi</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm">
+                                <li>Weak Signal: Reposisi AP, tambah repeater</li>
+                                <li>Connection Drops: Periksa interferensi, power</li>
+                                <li>Slow Speed: Analisa channel congestion</li>
+                                <li>Authentication Issues: Cek password, security</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Uraian Penting Perawatan Jaringan -->
+            <div class="mt-8 bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-orange-400">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">📋 Uraian Penting Perawatan Jaringan Komputer</h3>
+                
+                <div class="space-y-6">
+                    <!-- Konsep Dasar -->
+                    <div class="bg-orange-900 bg-opacity-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-orange-400">🎯 Konsep Dasar Perawatan Jaringan</h4>
+                        <div class="text-sm space-y-2">
+                            <p><strong>Perawatan Preventif:</strong> Tindakan pencegahan yang dilakukan secara berkala untuk mencegah kerusakan dan mempertahankan performa optimal jaringan. Meliputi pembersihan fisik, monitoring, backup konfigurasi, dan update firmware.</p>
+                            <p><strong>Perawatan Korektif:</strong> Tindakan perbaikan yang dilakukan setelah terjadi masalah atau kerusakan. Meliputi troubleshooting, penggantian komponen rusak, dan recovery sistem.</p>
+                            <p><strong>Monitoring Proaktif:</strong> Pengawasan berkelanjutan terhadap performa jaringan menggunakan tools monitoring untuk mendeteksi masalah sebelum berdampak pada user.</p>
+                        </div>
+                    </div>
+
+                    <!-- Metodologi Troubleshooting -->
+                    <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-blue-400">🔍 Metodologi Troubleshooting Jaringan</h4>
+                        <div class="text-sm space-y-2">
+                            <p><strong>1. Identifikasi Masalah:</strong> Kumpulkan informasi gejala, waktu kejadian, dan scope masalah dari user dan sistem monitoring.</p>
+                            <p><strong>2. Analisis Sistematis:</strong> Gunakan pendekatan layer OSI (Physical → Data Link → Network → Transport) untuk isolasi masalah.</p>
+                            <p><strong>3. Hipotesis dan Testing:</strong> Buat dugaan berdasarkan gejala, lalu test menggunakan tools diagnostik yang tepat.</p>
+                            <p><strong>4. Implementasi Solusi:</strong> Terapkan solusi yang paling tepat dengan risiko minimal dan backup plan.</p>
+                            <p><strong>5. Verifikasi dan Dokumentasi:</strong> Pastikan masalah teratasi dan dokumentasikan untuk referensi future.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interpretasi Hasil Diagnostik -->
+                    <div class="bg-green-900 bg-opacity-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-green-400">📊 Interpretasi Hasil Diagnostik</h4>
+                        <div class="text-sm space-y-2">
+                            <p><strong>Ping Analysis:</strong> RTT <10ms (excellent), 10-50ms (good), 50-150ms (fair), >150ms (poor). Packet loss >1% menunjukkan masalah konektivitas.</p>
+                            <p><strong>Collision Count:</strong> Normal <100, tinggi >1000 (duplex mismatch), sangat tinggi >10000 (broadcast storm atau loop).</p>
+                            <p><strong>RSSI WiFi:</strong> -30 to -50 dBm (excellent), -50 to -60 dBm (good), -60 to -70 dBm (fair), <-70 dBm (poor).</p>
+                            <p><strong>Bandwidth Utilization:</strong> <70% normal, 70-85% monitoring, >85% critical (perlu upgrade atau optimasi).</p>
+                        </div>
+                    </div>
+
+                    <!-- Keamanan Jaringan -->
+                    <div class="bg-red-900 bg-opacity-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-red-400">🔒 Aspek Keamanan dalam Perawatan</h4>
+                        <div class="text-sm space-y-2">
+                            <p><strong>Access Control:</strong> Implementasi ACL, VLAN segmentation, dan MAC filtering untuk membatasi akses tidak sah.</p>
+                            <p><strong>Enkripsi:</strong> Gunakan WPA3 untuk WiFi, VPN untuk remote access, dan HTTPS untuk web management.</p>
+                            <p><strong>Monitoring Keamanan:</strong> Log analysis, intrusion detection, dan monitoring traffic anomali.</p>
+                            <p><strong>Update Management:</strong> Patch security vulnerabilities, update firmware, dan disable unused services.</p>
+                        </div>
+                    </div>
+
+                    <!-- Capacity Planning -->
+                    <div class="bg-purple-900 bg-opacity-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3 text-purple-400">📈 Capacity Planning dan Scalability</h4>
+                        <div class="text-sm space-y-2">
+                            <p><strong>Baseline Performance:</strong> Establish normal operating parameters untuk bandwidth, latency, dan resource utilization.</p>
+                            <p><strong>Growth Projection:</strong> Analisis trend penggunaan untuk merencanakan upgrade infrastruktur sebelum bottleneck terjadi.</p>
+                            <p><strong>Scalability Design:</strong> Implementasi arsitektur yang dapat berkembang (modular switches, hierarchical design).</p>
+                            <p><strong>Technology Refresh:</strong> Jadwal penggantian perangkat berdasarkan lifecycle dan teknologi terbaru.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools & Best Practices -->
+            <div class="mt-8 bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-purple-400">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">🛠️ Tools & Best Practices</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 text-cyan-400">Essential Tools</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Cable Tester:</strong> TDR untuk test kontinuitas dan panjang kabel</li>
+                            <li><strong>Network Analyzer:</strong> Wireshark untuk capture dan analisis packet</li>
+                            <li><strong>WiFi Analyzer:</strong> Monitoring channel, signal strength, interference</li>
+                            <li><strong>Multimeter:</strong> Test tegangan, kontinuitas electrical</li>
+                            <li><strong>Crimping Tool:</strong> Terminasi kabel UTP dengan konektor RJ45</li>
+                            <li><strong>Label Maker:</strong> Dokumentasi dan identifikasi kabel/port</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 text-green-400">Preventive Maintenance</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Jadwal Pembersihan:</strong> Bulanan untuk debu, quarterly untuk deep cleaning</li>
+                            <li><strong>Backup Konfigurasi:</strong> Weekly backup semua device config</li>
+                            <li><strong>Monitoring Proaktif:</strong> 24/7 monitoring dengan alerting</li>
+                            <li><strong>Security Updates:</strong> Monthly patch management cycle</li>
+                            <li><strong>Performance Review:</strong> Quarterly capacity dan performance analysis</li>
+                            <li><strong>Documentation Update:</strong> Real-time update topology dan inventory</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 text-purple-400">Documentation Standards</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li><strong>Network Topology:</strong> Layer 2/3 diagram dengan IP addressing</li>
+                            <li><strong>IPAM:</strong> IP Address Management dengan DHCP scope</li>
+                            <li><strong>Maintenance Log:</strong> Chronological record semua aktivitas</li>
+                            <li><strong>Incident Reports:</strong> Root cause analysis dan lessons learned</li>
+                            <li><strong>Change Management:</strong> Approval process untuk network changes</li>
+                            <li><strong>SLA Metrics:</strong> Uptime, response time, resolution time tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Simulasi -->
+    <div id="simulasi" class="page-content container mx-auto p-6 hidden">
+        <div class="fade-in">
+            <h2 class="text-4xl font-bold text-center mb-8 text-cyan-400">🔧 Simulasi Perawatan Jaringan Interaktif</h2>
+            
+            <!-- Scenario Selection -->
+            <div class="mb-8 bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-purple-400">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">🎯 Pilih Skenario Simulasi</h3>
+                <div class="grid md:grid-cols-3 gap-4">
+                    <button onclick="startScenario('cable')" class="bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-all">
+                        <div class="text-lg">🔌</div>
+                        <div class="text-sm">Masalah Jaringan Kabel</div>
+                    </button>
+                    <button onclick="startScenario('wifi')" class="bg-green-600 hover:bg-green-700 px-4 py-3 rounded-lg transition-all">
+                        <div class="text-lg">📡</div>
+                        <div class="text-sm">Masalah Jaringan WiFi</div>
+                    </button>
+                    <button onclick="startScenario('mixed')" class="bg-purple-600 hover:bg-purple-700 px-4 py-3 rounded-lg transition-all">
+                        <div class="text-lg">🔄</div>
+                        <div class="text-sm">Masalah Campuran</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Network Topology -->
+            <div class="mb-8 bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-cyan-400">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">🌐 Topologi Jaringan</h3>
+                <div class="bg-gray-900 rounded-lg p-6">
+                    <svg viewBox="0 0 600 300" class="w-full h-48">
+                        <!-- Internet -->
+                        <circle cx="300" cy="30" r="15" fill="#FF6B6B" stroke="#FF8E8E" stroke-width="2"/>
+                        <text x="300" y="37" text-anchor="middle" fill="white" font-size="8">Internet</text>
+                        
+                        <!-- Router -->
+                        <rect x="280" y="80" width="40" height="25" fill="#4ECDC4" stroke="#6FFFE9" stroke-width="2"/>
+                        <text x="300" y="97" text-anchor="middle" fill="white" font-size="8">Router</text>
+                        
+                        <!-- Switch -->
+                        <rect x="280" y="150" width="40" height="25" fill="#4F46E5" stroke="#60A5FA" stroke-width="2"/>
+                        <text x="300" y="167" text-anchor="middle" fill="white" font-size="8">Switch</text>
+                        
+                        <!-- Access Point -->
+                        <rect x="450" y="150" width="40" height="25" fill="#7C3AED" stroke="#A78BFA" stroke-width="2"/>
+                        <text x="470" y="167" text-anchor="middle" fill="white" font-size="8">Access Point</text>
+                        
+                        <!-- Computers -->
+                        <rect x="150" y="220" width="30" height="20" fill="#059669" stroke="#10B981" stroke-width="2" id="pc1"/>
+                        <text x="165" y="235" text-anchor="middle" fill="white" font-size="7">PC1</text>
+                        
+                        <rect x="250" y="220" width="30" height="20" fill="#059669" stroke="#10B981" stroke-width="2" id="pc2"/>
+                        <text x="265" y="235" text-anchor="middle" fill="white" font-size="7">PC2</text>
+                        
+                        <rect x="350" y="220" width="30" height="20" fill="#059669" stroke="#10B981" stroke-width="2" id="pc3"/>
+                        <text x="365" y="235" text-anchor="middle" fill="white" font-size="7">PC3</text>
+                        
+                        <!-- Wireless Devices -->
+                        <rect x="500" y="200" width="25" height="15" fill="#F59E0B" stroke="#FCD34D" stroke-width="2" id="laptop"/>
+                        <text x="512" y="210" text-anchor="middle" fill="white" font-size="6">💻</text>
+                        
+                        <rect x="520" y="240" width="25" height="15" fill="#F59E0B" stroke="#FCD34D" stroke-width="2" id="phone"/>
+                        <text x="532" y="250" text-anchor="middle" fill="white" font-size="6">📱</text>
+                        
+                        <!-- Cables -->
+                        <line x1="300" y1="45" x2="300" y2="80" stroke="#FCD34D" stroke-width="3" id="internet-cable"/>
+                        <line x1="300" y1="105" x2="300" y2="150" stroke="#FCD34D" stroke-width="3" id="router-switch-cable"/>
+                        <line x1="320" y1="162" x2="450" y2="162" stroke="#FCD34D" stroke-width="3" id="switch-ap-cable"/>
+                        
+                        <line x1="165" y1="220" x2="285" y2="175" stroke="#FCD34D" stroke-width="3" class="network-cable" id="cable1"/>
+                        <line x1="265" y1="220" x2="295" y2="175" stroke="#FCD34D" stroke-width="3" class="network-cable" id="cable2"/>
+                        <line x1="365" y1="220" x2="315" y2="175" stroke="#FCD34D" stroke-width="3" class="network-cable" id="cable3"/>
+                        
+                        <!-- WiFi Waves -->
+                        <circle cx="470" cy="162" r="30" fill="none" stroke="#10B981" stroke-width="2" opacity="0.6" class="wifi-wave" id="wifi-signal"/>
+                        <circle cx="470" cy="162" r="45" fill="none" stroke="#10B981" stroke-width="2" opacity="0.4" class="wifi-wave"/>
+                        <circle cx="470" cy="162" r="60" fill="none" stroke="#10B981" stroke-width="2" opacity="0.2" class="wifi-wave"/>
+                        
+                        <!-- Status LEDs -->
+                        <circle cx="300" cy="75" r="3" fill="#10B981" id="router-led"/>
+                        <circle cx="300" cy="145" r="3" fill="#10B981" id="switch-led"/>
+                        <circle cx="470" cy="145" r="3" fill="#10B981" id="ap-led"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Problem Analysis Panel -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-red-400">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">🔍 Analisis Masalah</h3>
+                    
+                    <div id="problem-description" class="bg-red-900 bg-opacity-50 p-4 rounded-lg mb-4 hidden">
+                        <h4 class="font-bold text-lg mb-2 text-red-300">⚠️ Masalah Terdeteksi</h4>
+                        <p id="problem-text" class="text-sm"></p>
+                        <div class="mt-2">
+                            <span class="text-xs text-gray-300">Gejala: </span>
+                            <span id="problem-symptoms" class="text-xs text-yellow-300"></span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-gray-900 bg-opacity-50 p-4 rounded-lg">
+                            <h4 class="font-bold mb-2">Status Perangkat</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Router:</span>
+                                    <span id="router-status" class="text-green-400">🟢 Normal</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Switch:</span>
+                                    <span id="switch-status" class="text-green-400">🟢 Normal</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Access Point:</span>
+                                    <span id="ap-status" class="text-green-400">🟢 Normal</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>PC1:</span>
+                                    <span id="pc1-status" class="text-green-400">🟢 Connected</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>PC2:</span>
+                                    <span id="pc2-status" class="text-green-400">🟢 Connected</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>PC3:</span>
+                                    <span id="pc3-status" class="text-green-400">🟢 Connected</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Laptop WiFi:</span>
+                                    <span id="laptop-status" class="text-green-400">🟢 Connected</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Phone WiFi:</span>
+                                    <span id="phone-status" class="text-green-400">🟢 Connected</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="diagnosis-options" class="hidden">
+                            <h4 class="font-bold mb-2 text-cyan-400">🔧 Pilihan Diagnosa</h4>
+                            <div id="diagnosis-buttons" class="space-y-2"></div>
+                        </div>
+
+                        <div id="solution-options" class="hidden">
+                            <h4 class="font-bold mb-2 text-green-400">✅ Pilihan Penanganan</h4>
+                            <div id="solution-buttons" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagnostic Tools Panel -->
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-blue-400">
+                    <h3 class="text-2xl font-bold mb-4 text-yellow-400">🛠️ Tools Diagnosa</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <button onclick="runDiagnosticTool('ping')" class="bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-all">
+                            <div class="text-lg">🏓</div>
+                            <div class="text-sm">Ping Test</div>
+                        </button>
+                        <button onclick="runDiagnosticTool('traceroute')" class="bg-green-600 hover:bg-green-700 px-4 py-3 rounded-lg transition-all">
+                            <div class="text-lg">🛤️</div>
+                            <div class="text-sm">Traceroute</div>
+                        </button>
+                        <button onclick="runDiagnosticTool('portscan')" class="bg-purple-600 hover:bg-purple-700 px-4 py-3 rounded-lg transition-all">
+                            <div class="text-lg">🔍</div>
+                            <div class="text-sm">Port Scan</div>
+                        </button>
+                        <button onclick="runDiagnosticTool('wifiscan')" class="bg-orange-600 hover:bg-orange-700 px-4 py-3 rounded-lg transition-all">
+                            <div class="text-lg">📡</div>
+                            <div class="text-sm">WiFi Scan</div>
+                        </button>
+                        <button onclick="runDiagnosticTool('cabletest')" class="bg-yellow-600 hover:bg-yellow-700 px-4 py-3 rounded-lg transition-all">
+                            <div class="text-lg">🔌</div>
+                            <div class="text-sm">Cable Test</div>
+                        </button>
+                        <button onclick="runDiagnosticTool('bandwidth')" class="bg-red-600 hover:bg-red-700 px-4 py-3 rounded-lg transition-all">
+                            <div class="text-lg">📊</div>
+                            <div class="text-sm">Bandwidth</div>
+                        </button>
+                    </div>
+
+                    <div class="bg-gray-900 p-4 rounded-lg">
+                        <h4 class="font-bold mb-2 text-cyan-400">📋 Log Diagnosa</h4>
+                        <div id="diagnostic-log" class="h-48 overflow-y-auto text-sm">
+                            <div class="text-green-400">System ready - Pilih skenario untuk memulai simulasi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracking -->
+            <div class="mt-8 bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-green-400">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">📈 Progress Simulasi</h3>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-cyan-400" id="problems-solved">0</div>
+                        <div class="text-sm text-gray-300">Masalah Diselesaikan</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-400" id="correct-diagnosis">0</div>
+                        <div class="text-sm text-gray-300">Diagnosa Benar</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-yellow-400" id="tools-used">0</div>
+                        <div class="text-sm text-gray-300">Tools Digunakan</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-400" id="efficiency-score">100%</div>
+                        <div class="text-sm text-gray-300">Efisiensi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Terms Glossary -->
+            <div class="mt-8 bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-yellow-400">
+                <h3 class="text-2xl font-bold mb-4 text-yellow-400">📖 Kamus Istilah Teknis</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-gray-900 bg-opacity-50 p-3 rounded-lg">
+                        <h4 class="font-bold text-cyan-400 mb-2">Jaringan Kabel</h4>
+                        <ul class="space-y-1 text-xs">
+                            <li><strong>UTP:</strong> Unshielded Twisted Pair - kabel jaringan standar</li>
+                            <li><strong>RJ45:</strong> Registered Jack 45 - konektor kabel ethernet</li>
+                            <li><strong>Duplex:</strong> Mode komunikasi (full/half duplex)</li>
+                            <li><strong>CRC:</strong> Cyclic Redundancy Check - deteksi error</li>
+                            <li><strong>Collision:</strong> Tabrakan data pada jaringan</li>
+                            <li><strong>STP:</strong> Spanning Tree Protocol - mencegah loop</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-50 p-3 rounded-lg">
+                        <h4 class="font-bold text-green-400 mb-2">Jaringan Nirkabel</h4>
+                        <ul class="space-y-1 text-xs">
+                            <li><strong>SSID:</strong> Service Set Identifier - nama WiFi</li>
+                            <li><strong>RSSI:</strong> Received Signal Strength Indicator</li>
+                            <li><strong>AP:</strong> Access Point - titik akses WiFi</li>
+                            <li><strong>WPA3:</strong> WiFi Protected Access 3 - enkripsi terbaru</li>
+                            <li><strong>Channel:</strong> Frekuensi komunikasi WiFi</li>
+                            <li><strong>MAC:</strong> Media Access Control - alamat fisik</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-50 p-3 rounded-lg">
+                        <h4 class="font-bold text-purple-400 mb-2">Protokol & Layanan</h4>
+                        <ul class="space-y-1 text-xs">
+                            <li><strong>DHCP:</strong> Dynamic Host Configuration Protocol</li>
+                            <li><strong>DNS:</strong> Domain Name System - penerjemah domain</li>
+                            <li><strong>VLAN:</strong> Virtual Local Area Network</li>
+                            <li><strong>QoS:</strong> Quality of Service - prioritas traffic</li>
+                            <li><strong>ACL:</strong> Access Control List - aturan akses</li>
+                            <li><strong>APIPA:</strong> Automatic Private IP Addressing</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-50 p-3 rounded-lg">
+                        <h4 class="font-bold text-red-400 mb-2">Masalah Umum</h4>
+                        <ul class="space-y-1 text-xs">
+                            <li><strong>Packet Loss:</strong> Kehilangan paket data</li>
+                            <li><strong>Latency:</strong> Keterlambatan transmisi data</li>
+                            <li><strong>Broadcast Storm:</strong> Banjir traffic broadcast</li>
+                            <li><strong>IP Conflict:</strong> Konflik alamat IP</li>
+                            <li><strong>Timeout:</strong> Batas waktu habis</li>
+                            <li><strong>Interference:</strong> Gangguan sinyal</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-50 p-3 rounded-lg">
+                        <h4 class="font-bold text-orange-400 mb-2">Tools Diagnosa</h4>
+                        <ul class="space-y-1 text-xs">
+                            <li><strong>Ping:</strong> Test konektivitas jaringan</li>
+                            <li><strong>Traceroute:</strong> Melacak rute paket data</li>
+                            <li><strong>Port Scan:</strong> Scan port yang terbuka</li>
+                            <li><strong>Cable Tester:</strong> Test kontinuitas kabel</li>
+                            <li><strong>WiFi Analyzer:</strong> Analisa sinyal WiFi</li>
+                            <li><strong>Bandwidth Test:</strong> Test kecepatan jaringan</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-900 bg-opacity-50 p-3 rounded-lg">
+                        <h4 class="font-bold text-indigo-400 mb-2">Hardware</h4>
+                        <ul class="space-y-1 text-xs">
+                            <li><strong>Switch:</strong> Perangkat penghubung jaringan</li>
+                            <li><strong>Router:</strong> Pengarah lalu lintas jaringan</li>
+                            <li><strong>UPS:</strong> Uninterruptible Power Supply</li>
+                            <li><strong>Firmware:</strong> Software pada hardware</li>
+                            <li><strong>LED Indicator:</strong> Lampu status perangkat</li>
+                            <li><strong>Port:</strong> Colokan koneksi jaringan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Quiz -->
+    <div id="quiz" class="page-content container mx-auto p-6 hidden">
+        <div class="fade-in">
+            <h2 class="text-4xl font-bold text-center mb-8 text-cyan-400">📝 Quiz Perawatan Jaringan</h2>
+            
+            <!-- Login Form -->
+            <div id="quiz-login" class="max-w-md mx-auto bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-purple-400">
+                <h3 class="text-2xl font-bold mb-4 text-center text-yellow-400">Login Quiz</h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Nama Lengkap:</label>
+                        <input type="text" id="student-name" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:border-cyan-400 focus:outline-none" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password Quiz:</label>
+                        <input type="password" id="quiz-password" class="w-full px-4 py-2 bg-gray-800 border border-gray-600 rounded-lg focus:border-cyan-400 focus:outline-none" placeholder="Masukkan password">
+                    </div>
+                    <button onclick="startQuiz()" class="w-full bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg transition-all">🚀 Mulai Quiz</button>
+                    <div id="login-error" class="text-red-400 text-sm text-center hidden"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Content -->
+            <div id="quiz-content" class="hidden">
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-purple-400">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-yellow-400">Quiz Perawatan Jaringan</h3>
+                        <div class="text-right">
+                            <div class="text-sm text-gray-300">Peserta: <span id="quiz-student-name" class="text-cyan-400"></span></div>
+                            <div class="text-sm text-gray-300">Soal: <span id="current-question">1</span> dari 10</div>
+                            <div class="text-lg font-bold text-red-400">Waktu: <span id="timer-display">15</span>s</div>
+                        </div>
+                    </div>
+
+                    <div id="question-container" class="mb-6">
+                        <div class="bg-gray-900 p-4 rounded-lg mb-4">
+                            <h4 class="text-lg font-medium mb-4" id="question-text"></h4>
+                            <div id="options-container" class="space-y-2"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center">
+                        <button onclick="nextQuestion()" id="next-btn" class="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg transition-all">Selanjutnya ➡️</button>
+                        <button onclick="submitQuiz()" id="submit-btn" class="bg-green-600 hover:bg-green-700 px-6 py-2 rounded-lg transition-all hidden">✅ Selesai</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="hidden max-w-2xl mx-auto">
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-green-400 text-center">
+                    <h3 class="text-3xl font-bold mb-4 text-yellow-400">🎉 Hasil Quiz</h3>
+                    <div class="text-6xl mb-4" id="result-emoji">🎯</div>
+                    <div class="text-xl mb-2">Nama: <span id="result-name" class="text-cyan-400"></span></div>
+                    <div class="text-3xl font-bold mb-4">Skor: <span id="result-score" class="text-green-400"></span>/100</div>
+                    <div class="text-lg mb-6" id="result-message"></div>
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="resetQuiz()" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg transition-all">🔄 Coba Lagi</button>
+                        <button onclick="showQuizHistory()" class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg transition-all">📊 Lihat History</button>
+                        <button onclick="testConnection()" class="bg-gray-600 hover:bg-gray-700 px-6 py-3 rounded-lg transition-all">🔗 Test Koneksi</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz History -->
+            <div id="quiz-history" class="hidden max-w-4xl mx-auto">
+                <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-6 border border-blue-400">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-3xl font-bold text-yellow-400">📊 History Hasil Quiz</h3>
+                        <button onclick="hideQuizHistory()" class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded-lg transition-all">✖️ Tutup</button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="grid md:grid-cols-3 gap-4 text-center">
+                            <div class="bg-blue-900 bg-opacity-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-cyan-400" id="total-attempts">0</div>
+                                <div class="text-sm text-gray-300">Total Percobaan</div>
+                            </div>
+                            <div class="bg-green-900 bg-opacity-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-green-400" id="average-score">0</div>
+                                <div class="text-sm text-gray-300">Rata-rata Skor</div>
+                            </div>
+                            <div class="bg-purple-900 bg-opacity-50 p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-purple-400" id="best-score">0</div>
+                                <div class="text-sm text-gray-300">Skor Terbaik</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 rounded-lg p-4">
+                        <h4 class="font-bold mb-4 text-cyan-400">📋 Daftar Hasil Quiz</h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-600">
+                                        <th class="text-left py-2 px-4 text-gray-300">No</th>
+                                        <th class="text-left py-2 px-4 text-gray-300">Nama</th>
+                                        <th class="text-left py-2 px-4 text-gray-300">Skor</th>
+                                        <th class="text-left py-2 px-4 text-gray-300">Tanggal</th>
+                                        <th class="text-left py-2 px-4 text-gray-300">Waktu</th>
+                                        <th class="text-left py-2 px-4 text-gray-300">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-body">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-8 text-gray-400">Belum ada data quiz yang tersimpan</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 flex justify-center">
+                        <button onclick="exportQuizHistory()" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg transition-all">📥 Export Data</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentPage = 'materi';
+        let quizData = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizCompleted = false;
+        let studentName = '';
+        let questionTimer = null;
+        let timeRemaining = 15;
+        let questionTimeLimit = 15; // Default time limit, will be updated from server
+        
+        // Google Sheets API URL
+        const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx2u9qNIrqOpdkqcBGm1HirYo2ob8YZR1I2y2s8oUEMEXhO_0pV95ZbGwKepammvElN/exec';
+        
+        // Simulation variables
+        let currentScenario = null;
+        let currentProblem = null;
+        let simulationProgress = {
+            problemsSolved: 0,
+            correctDiagnosis: 0,
+            toolsUsed: 0,
+            totalSteps: 0
+        };
+        let quizHistory = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+
+        // 35 soal quiz yang disesuaikan dengan materi dan simulasi perawatan jaringan
+        const allQuestions = [
+            {
+                question: "Apa langkah pertama yang harus dilakukan dalam perawatan preventif jaringan kabel?",
+                options: ["Update firmware switch", "Pemeriksaan fisik kabel dan konektor", "Restart semua perangkat", "Backup konfigurasi"],
+                correct: 1
+            },
+            {
+                question: "Tool yang paling tepat untuk mengecek kontinuitas dan integritas kabel UTP adalah?",
+                options: ["Multimeter digital", "Cable tester dengan TDR", "Network protocol analyzer", "WiFi analyzer"],
+                correct: 1
+            },
+            {
+                question: "Apa yang dimaksud dengan duplex mismatch dan bagaimana gejalanya?",
+                options: ["Kabel putus, tidak ada koneksi", "Ketidakcocokan kecepatan, terjadi timeout", "Ketidakcocokan mode full/half duplex, collision tinggi", "Interferensi sinyal, packet loss"],
+                correct: 2
+            },
+            {
+                question: "Jika hasil ping menunjukkan 'time=250ms', apa yang dapat disimpulkan?",
+                options: ["Koneksi normal", "High latency, kemungkinan duplex mismatch", "Packet loss tinggi", "DNS error"],
+                correct: 1
+            },
+            {
+                question: "Enkripsi WiFi yang paling aman dan direkomendasikan saat ini adalah?",
+                options: ["WEP 128-bit", "WPA-PSK", "WPA2-AES", "WPA3-SAE"],
+                correct: 3
+            },
+            {
+                question: "Jika port scan menunjukkan 'collision count: 15,847', apa masalah yang terjadi?",
+                options: ["Port switch rusak", "Duplex mismatch pada interface", "Kabel UTP putus", "Overheating switch"],
+                correct: 1
+            },
+            {
+                question: "Apa tindakan pertama yang harus dilakukan saat terjadi broadcast storm?",
+                options: ["Restart semua perangkat", "Isolasi segmen jaringan yang bermasalah", "Ganti semua kabel", "Update firmware"],
+                correct: 1
+            },
+            {
+                question: "Perintah ping dengan hasil 'Request timeout' menunjukkan?",
+                options: ["High latency", "Destination unreachable atau network congestion", "DNS resolution error", "Bandwidth limitation"],
+                correct: 1
+            },
+            {
+                question: "SSID (Service Set Identifier) berfungsi untuk?",
+                options: ["Enkripsi data WiFi", "Identifikasi nama jaringan WiFi", "Mengatur kecepatan transmisi", "Monitoring traffic"],
+                correct: 1
+            },
+            {
+                question: "Cara terbaik mencegah interferensi WiFi adalah?",
+                options: ["Gunakan channel yang sama dengan AP tetangga", "Posisikan AP jauh dari microwave dan perangkat elektronik", "Matikan enkripsi untuk mengurangi overhead", "Gunakan power output maksimal"],
+                correct: 1
+            },
+            {
+                question: "Half duplex dalam komunikasi jaringan berarti?",
+                options: ["Komunikasi dua arah bersamaan", "Komunikasi satu arah bergantian (tidak bersamaan)", "Komunikasi satu arah saja", "Komunikasi nirkabel"],
+                correct: 1
+            },
+            {
+                question: "Network analyzer (protocol analyzer) digunakan untuk?",
+                options: ["Test kontinuitas kabel", "Mengukur tegangan listrik", "Capture dan analisis traffic jaringan", "Crimping konektor RJ45"],
+                correct: 2
+            },
+            {
+                question: "Jika LED pada port switch berkedip merah, tindakan yang tepat adalah?",
+                options: ["Langsung restart switch", "Periksa koneksi kabel dan konfigurasi port", "Ganti kabel dengan yang baru", "Update firmware switch"],
+                correct: 1
+            },
+            {
+                question: "Preventive maintenance pada switch meliputi kegiatan?",
+                options: ["Hanya restart berkala", "Pembersihan debu, monitoring suhu, backup config, update firmware", "Ganti kabel setiap bulan", "Matikan switch setiap malam"],
+                correct: 1
+            },
+            {
+                question: "Jika ping ke IP address berhasil tapi ping ke domain name gagal, masalahnya adalah?",
+                options: ["Koneksi internet putus", "DNS resolution failure", "Firewall memblokir", "Bandwidth habis"],
+                correct: 1
+            },
+            {
+                question: "Capacity planning dalam perawatan jaringan bertujuan untuk?",
+                options: ["Mengurangi biaya operasional", "Merencanakan kebutuhan bandwidth dan upgrade perangkat", "Mempercepat troubleshooting", "Mengurangi konsumsi listrik"],
+                correct: 1
+            },
+            {
+                question: "Dalam simulasi masalah 'No Link', langkah diagnosa pertama yang tepat adalah?",
+                options: ["Langsung ganti kabel", "Gunakan cable tester untuk cek kontinuitas", "Restart switch", "Update firmware"],
+                correct: 1
+            },
+            {
+                question: "Jika WiFi analyzer menunjukkan '8 APs detected on channel 6', solusi yang tepat adalah?",
+                options: ["Matikan semua AP lain", "Pindah ke channel yang tidak crowded", "Tingkatkan power output", "Ganti password WiFi"],
+                correct: 1
+            },
+            {
+                question: "Gejala overheating pada Access Point biasanya adalah?",
+                options: ["Koneksi stabil sepanjang hari", "Connection drops setelah beberapa jam operasi", "Sinyal WiFi semakin kuat", "Konsumsi listrik menurun"],
+                correct: 1
+            },
+            {
+                question: "Jika cable test menunjukkan 'FAIL - Short circuit detected on pair 1-2', tindakan yang tepat?",
+                options: ["Restart perangkat", "Replace cable dengan yang baru", "Ubah konfigurasi switch", "Bersihkan konektor"],
+                correct: 1
+            },
+            {
+                question: "Nilai RSSI -78 dBm pada WiFi scan menunjukkan?",
+                options: ["Signal excellent", "Signal good", "Signal poor - perlu perbaikan", "Signal tidak terdeteksi"],
+                correct: 2
+            },
+            {
+                question: "Jika terjadi DHCP pool exhausted, gejala yang muncul adalah?",
+                options: ["Semua device mendapat IP normal", "Device baru mendapat APIPA address (169.254.x.x)", "Koneksi sangat lambat", "WiFi tidak terdeteksi"],
+                correct: 1
+            },
+            {
+                question: "Dalam troubleshooting metodologi, urutan yang benar adalah?",
+                options: ["Solusi → Identifikasi → Analisis → Testing", "Identifikasi → Analisis → Testing → Solusi → Verifikasi", "Testing → Solusi → Identifikasi", "Restart → Ganti → Test"],
+                correct: 1
+            },
+            {
+                question: "Jika bandwidth test menunjukkan '1.2 Mbps (Expected: 100 Mbps)', kemungkinan masalahnya?",
+                options: ["Kabel putus", "Duplex mismatch atau cable degradation", "DNS error", "WiFi interference"],
+                correct: 1
+            },
+            {
+                question: "Collision count normal pada port switch seharusnya?",
+                options: ["Di atas 10,000", "Antara 1,000-5,000", "Di bawah 100", "Tidak ada batasan"],
+                correct: 2
+            },
+            {
+                question: "Jika ping menunjukkan '60% packet loss', kemungkinan penyebabnya?",
+                options: ["DNS server down", "Kabel longgar atau intermittent connection", "Password WiFi salah", "Firewall blocking"],
+                correct: 1
+            },
+            {
+                question: "Dalam simulasi WiFi slow connection, jika connected devices menunjukkan 35 (max 25), solusinya?",
+                options: ["Ganti password", "Add Access Point untuk load balancing", "Matikan enkripsi", "Restart router"],
+                correct: 1
+            },
+            {
+                question: "Jika traceroute menunjukkan 'Request timeout' pada hop kedua, masalahnya ada di?",
+                options: ["PC client", "Router atau gateway", "Internet connection", "DNS server"],
+                correct: 1
+            },
+            {
+                question: "Broadcast storm dapat disebabkan oleh?",
+                options: ["Password WiFi lemah", "Network loop atau malware spreading", "DNS cache poisoned", "DHCP pool habis"],
+                correct: 1
+            },
+            {
+                question: "Jika port scan menunjukkan 'Link flapping detected', tindakan yang tepat?",
+                options: ["Update firmware", "Check physical connections dan reseat cable", "Ganti IP address", "Restart semua device"],
+                correct: 1
+            },
+            {
+                question: "Dalam perawatan preventif, frekuensi pembersihan debu pada switch adalah?",
+                options: ["Setiap hari", "Mingguan", "Bulanan untuk debu, quarterly untuk deep cleaning", "Tahunan"],
+                correct: 2
+            },
+            {
+                question: "Jika UPS battery dead, dampaknya pada jaringan adalah?",
+                options: ["Hanya router yang mati", "Complete network outage saat power failure", "Koneksi menjadi lambat", "Hanya WiFi yang terpengaruh"],
+                correct: 1
+            },
+            {
+                question: "Monitoring proaktif dalam perawatan jaringan bertujuan untuk?",
+                options: ["Mengurangi biaya listrik", "Mendeteksi masalah sebelum berdampak pada user", "Mempercepat internet", "Menghemat bandwidth"],
+                correct: 1
+            },
+            {
+                question: "Jika WiFi scan menunjukkan 'WPS connections from unknown devices', tindakan keamanan yang tepat?",
+                options: ["Ganti SSID", "Disable WPS dan enable MAC filtering", "Restart Access Point", "Tingkatkan power output"],
+                correct: 1
+            },
+            {
+                question: "Baseline performance dalam capacity planning berfungsi untuk?",
+                options: ["Mengurangi konsumsi listrik", "Establish normal operating parameters untuk monitoring", "Mempercepat troubleshooting", "Menghemat biaya maintenance"],
+                correct: 1
+            }
+        ];
+
+        // Navigation functions
+        function showPage(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(page).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('ring-2', 'ring-white'));
+            event.target.classList.add('ring-2', 'ring-white');
+            
+            currentPage = page;
+        }
+
+        // Problem scenarios database with multiple variations for same symptoms
+        const problemScenarios = {
+            cable: [
+                // No Link Problem - Multiple Variations
+                {
+                    id: 'no_link_cable',
+                    title: 'No Link - Kabel Bermasalah',
+                    description: 'PC2 tidak dapat terhubung ke jaringan. LED port switch mati, tidak ada aktivitas.',
+                    symptoms: 'No link light, ping timeout, device unreachable',
+                    affectedDevices: ['pc2'],
+                    visualChanges: { 'cable2': '#EF4444', 'pc2': '#EF4444' },
+                    statusChanges: { 'pc2-status': '🔴 No Link' },
+                    correctDiagnosis: 'cable_damage',
+                    correctSolution: 'replace_cable',
+                    availableDiagnosis: ['cable_damage', 'loose_cable', 'port_failure', 'wrong_config', 'power_issue'],
+                    availableSolutions: ['replace_cable', 'reconnect_cable', 'change_port', 'check_config', 'check_power'],
+                    diagnosticClues: {
+                        'cabletest': 'Cable test: FAIL - Short circuit detected on pair 1-2',
+                        'ping': 'Request timeout - Destination host unreachable',
+                        'portscan': 'Port status: DOWN - No physical layer detected'
+                    }
+                },
+                {
+                    id: 'no_link_port',
+                    title: 'No Link - Port Switch Rusak',
+                    description: 'PC2 tidak dapat terhubung ke jaringan. LED port switch mati, tidak ada aktivitas.',
+                    symptoms: 'No link light, ping timeout, device unreachable',
+                    affectedDevices: ['pc2'],
+                    visualChanges: { 'cable2': '#EF4444', 'pc2': '#EF4444' },
+                    statusChanges: { 'pc2-status': '🔴 No Link' },
+                    correctDiagnosis: 'port_failure',
+                    correctSolution: 'change_port',
+                    availableDiagnosis: ['port_failure', 'cable_damage', 'loose_cable', 'switch_config', 'power_issue'],
+                    availableSolutions: ['change_port', 'replace_cable', 'reconnect_cable', 'reset_port_config', 'check_power'],
+                    diagnosticClues: {
+                        'cabletest': 'Cable test: PASS - All pairs OK, length 12m',
+                        'ping': 'Request timeout - No route to host',
+                        'portscan': 'Port hardware status: FAILED - Port electronics malfunction'
+                    }
+                },
+                {
+                    id: 'no_link_loose',
+                    title: 'No Link - Kabel Longgar',
+                    description: 'PC2 tidak dapat terhubung ke jaringan. LED port switch mati, tidak ada aktivitas.',
+                    symptoms: 'No link light, ping timeout, device unreachable',
+                    affectedDevices: ['pc2'],
+                    visualChanges: { 'cable2': '#EF4444', 'pc2': '#EF4444' },
+                    statusChanges: { 'pc2-status': '🔴 No Link' },
+                    correctDiagnosis: 'loose_cable',
+                    correctSolution: 'reconnect_cable',
+                    availableDiagnosis: ['loose_cable', 'cable_damage', 'port_failure', 'nic_failure', 'wrong_config'],
+                    availableSolutions: ['reconnect_cable', 'replace_cable', 'change_port', 'replace_nic', 'check_config'],
+                    diagnosticClues: {
+                        'cabletest': 'Cable test: INTERMITTENT - Connection unstable, check connectors',
+                        'ping': 'Request timeout - Physical layer down',
+                        'portscan': 'Port status: Flapping - Connection intermittent'
+                    }
+                },
+                {
+                    id: 'no_link_config',
+                    title: 'No Link - Salah Konfigurasi',
+                    description: 'PC2 tidak dapat terhubung ke jaringan. LED port switch mati, tidak ada aktivitas.',
+                    symptoms: 'No link light, ping timeout, device unreachable',
+                    affectedDevices: ['pc2'],
+                    visualChanges: { 'cable2': '#EF4444', 'pc2': '#EF4444' },
+                    statusChanges: { 'pc2-status': '🔴 No Link' },
+                    correctDiagnosis: 'wrong_config',
+                    correctSolution: 'check_config',
+                    availableDiagnosis: ['wrong_config', 'port_disabled', 'vlan_mismatch', 'cable_damage', 'duplex_mismatch'],
+                    availableSolutions: ['check_config', 'enable_port', 'fix_vlan', 'replace_cable', 'fix_duplex'],
+                    diagnosticClues: {
+                        'cabletest': 'Cable test: PASS - Physical layer OK',
+                        'ping': 'Request timeout - Layer 2 configuration issue',
+                        'portscan': 'Port config: DISABLED - Port administratively down'
+                    }
+                },
+
+                // Slow Connection Problem - Multiple Variations
+                {
+                    id: 'slow_duplex',
+                    title: 'Koneksi Lambat - Duplex Mismatch',
+                    description: 'PC1 terhubung tapi sangat lambat. Transfer file memakan waktu lama.',
+                    symptoms: 'High latency, low throughput, collision errors',
+                    affectedDevices: ['pc1'],
+                    visualChanges: { 'pc1': '#F59E0B' },
+                    statusChanges: { 'pc1-status': '🟡 Slow Connection' },
+                    correctDiagnosis: 'duplex_mismatch',
+                    correctSolution: 'fix_duplex',
+                    availableDiagnosis: ['duplex_mismatch', 'cable_degradation', 'bandwidth_limit', 'switch_overload', 'interference'],
+                    availableSolutions: ['fix_duplex', 'replace_cable', 'increase_bandwidth', 'upgrade_switch', 'shield_cable'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Reply from 192.168.1.10: bytes=32 time=250ms TTL=64 (High Latency - Duplex mismatch)',
+                        'bandwidth': 'Speed test: 1.2 Mbps (Expected: 100 Mbps) - Half duplex detected',
+                        'portscan': 'Port scan results: Collision count: 15,847 (Normal: <100) - Duplex mismatch confirmed'
+                    }
+                },
+                {
+                    id: 'slow_cable',
+                    title: 'Koneksi Lambat - Kabel Degradasi',
+                    description: 'PC1 terhubung tapi sangat lambat. Transfer file memakan waktu lama.',
+                    symptoms: 'High latency, low throughput, CRC errors',
+                    affectedDevices: ['pc1'],
+                    visualChanges: { 'pc1': '#F59E0B' },
+                    statusChanges: { 'pc1-status': '🟡 Slow Connection' },
+                    correctDiagnosis: 'cable_degradation',
+                    correctSolution: 'replace_cable',
+                    availableDiagnosis: ['cable_degradation', 'duplex_mismatch', 'interference', 'nic_issue', 'switch_port_issue'],
+                    availableSolutions: ['replace_cable', 'fix_duplex', 'shield_cable', 'replace_nic', 'change_port'],
+                    diagnosticClues: {
+                        'cabletest': 'Cable test: DEGRADED - High attenuation on pair 3-6, replace recommended',
+                        'ping': 'Ping results: Reply from 192.168.1.10: bytes=32 time=180ms TTL=64 (High Latency - Cable issue)',
+                        'portscan': 'Port scan results: CRC errors: 1,247 (Normal: <10) - Physical layer degradation'
+                    }
+                },
+                {
+                    id: 'slow_bandwidth',
+                    title: 'Koneksi Lambat - Bandwidth Terbatas',
+                    description: 'PC1 terhubung tapi sangat lambat. Transfer file memakan waktu lama.',
+                    symptoms: 'High latency, low throughput, congestion',
+                    affectedDevices: ['pc1'],
+                    visualChanges: { 'pc1': '#F59E0B' },
+                    statusChanges: { 'pc1-status': '🟡 Slow Connection' },
+                    correctDiagnosis: 'bandwidth_limit',
+                    correctSolution: 'increase_bandwidth',
+                    availableDiagnosis: ['bandwidth_limit', 'qos_issue', 'switch_overload', 'duplex_mismatch', 'network_congestion'],
+                    availableSolutions: ['increase_bandwidth', 'configure_qos', 'upgrade_switch', 'fix_duplex', 'optimize_traffic'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Reply from 192.168.1.10: bytes=32 time=95ms TTL=64 (Moderate Latency - Bandwidth limited)',
+                        'bandwidth': 'Speed test: 8 Mbps (Expected: 100 Mbps) - Bandwidth cap detected',
+                        'portscan': 'Port scan results: Queue depth high - Traffic shaping active'
+                    }
+                },
+
+                // Intermittent Connection - Multiple Variations
+                {
+                    id: 'intermittent_loose',
+                    title: 'Koneksi Putus-Putus - Kabel Longgar',
+                    description: 'PC3 mengalami koneksi yang tidak stabil. Kadang terhubung, kadang tidak.',
+                    symptoms: 'Connection drops, intermittent ping, unstable link',
+                    affectedDevices: ['pc3'],
+                    visualChanges: { 'cable3': '#F59E0B', 'pc3': '#F59E0B' },
+                    statusChanges: { 'pc3-status': '🟡 Unstable' },
+                    correctDiagnosis: 'loose_cable',
+                    correctSolution: 'reconnect_cable',
+                    availableDiagnosis: ['loose_cable', 'cable_damage', 'port_intermittent', 'power_fluctuation', 'nic_failing'],
+                    availableSolutions: ['reconnect_cable', 'replace_cable', 'change_port', 'check_power', 'replace_nic'],
+                    diagnosticClues: {
+                        'cabletest': 'Cable test: INTERMITTENT - Connection unstable, reseat connectors',
+                        'ping': 'Ping results: 60% packet loss - Physical connection unstable',
+                        'portscan': 'Port scan results: Link flapping detected - Check physical connections'
+                    }
+                },
+                {
+                    id: 'intermittent_heat',
+                    title: 'Koneksi Putus-Putus - Overheating',
+                    description: 'PC3 mengalami koneksi yang tidak stabil. Kadang terhubung, kadang tidak.',
+                    symptoms: 'Connection drops, intermittent ping, unstable link',
+                    affectedDevices: ['pc3'],
+                    visualChanges: { 'cable3': '#F59E0B', 'pc3': '#F59E0B' },
+                    statusChanges: { 'pc3-status': '🟡 Unstable' },
+                    correctDiagnosis: 'overheating',
+                    correctSolution: 'cooling_solution',
+                    availableDiagnosis: ['overheating', 'power_issue', 'nic_failing', 'switch_port_issue', 'cable_damage'],
+                    availableSolutions: ['cooling_solution', 'check_power', 'replace_nic', 'change_port', 'replace_cable'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Connection drops after 15-20 minutes - Thermal issue suspected',
+                        'portscan': 'Port scan results: Temperature-related disconnections detected',
+                        'bandwidth': 'Performance degrades with temperature - Check cooling'
+                    }
+                },
+                {
+                    id: 'intermittent_power',
+                    title: 'Koneksi Putus-Putus - Fluktuasi Daya',
+                    description: 'PC3 mengalami koneksi yang tidak stabil. Kadang terhubung, kadang tidak.',
+                    symptoms: 'Connection drops, intermittent ping, unstable link',
+                    affectedDevices: ['pc3'],
+                    visualChanges: { 'cable3': '#F59E0B', 'pc3': '#F59E0B' },
+                    statusChanges: { 'pc3-status': '🟡 Unstable' },
+                    correctDiagnosis: 'power_fluctuation',
+                    correctSolution: 'check_power',
+                    availableDiagnosis: ['power_fluctuation', 'loose_cable', 'nic_failing', 'switch_port_issue', 'electrical_interference'],
+                    availableSolutions: ['check_power', 'reconnect_cable', 'replace_nic', 'change_port', 'install_ups'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Connection drops correlate with power fluctuations',
+                        'portscan': 'Port scan results: Power-related disconnections detected',
+                        'bandwidth': 'Performance varies with electrical load'
+                    }
+                }
+            ],
+            wifi: [
+                // WiFi Connection Issues - Multiple Variations
+                {
+                    id: 'wifi_no_connect_interference',
+                    title: 'WiFi Tidak Terhubung - Interferensi',
+                    description: 'Laptop tidak dapat terhubung ke WiFi. SSID terdeteksi tapi gagal connect.',
+                    symptoms: 'Authentication timeout, connection failed, signal detected',
+                    affectedDevices: ['laptop'],
+                    visualChanges: { 'wifi-signal': '#F59E0B', 'laptop': '#EF4444' },
+                    statusChanges: { 'laptop-status': '🔴 Connection Failed' },
+                    correctDiagnosis: 'channel_interference',
+                    correctSolution: 'change_channel',
+                    availableDiagnosis: ['channel_interference', 'wrong_password', 'ap_overload', 'security_mismatch', 'signal_weak'],
+                    availableSolutions: ['change_channel', 'check_password', 'add_ap', 'update_security', 'boost_signal'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: 8 APs detected on channel 6 - High interference level',
+                        'ping': 'Request timeout - Cannot establish connection',
+                        'bandwidth': 'Connection attempts fail due to channel congestion'
+                    }
+                },
+                {
+                    id: 'wifi_no_connect_password',
+                    title: 'WiFi Tidak Terhubung - Password Salah',
+                    description: 'Laptop tidak dapat terhubung ke WiFi. SSID terdeteksi tapi gagal connect.',
+                    symptoms: 'Authentication timeout, connection failed, signal detected',
+                    affectedDevices: ['laptop'],
+                    visualChanges: { 'wifi-signal': '#F59E0B', 'laptop': '#EF4444' },
+                    statusChanges: { 'laptop-status': '🔴 Auth Failed' },
+                    correctDiagnosis: 'wrong_password',
+                    correctSolution: 'check_password',
+                    availableDiagnosis: ['wrong_password', 'security_mismatch', 'mac_filtering', 'ap_overload', 'channel_interference'],
+                    availableSolutions: ['check_password', 'update_security', 'disable_mac_filter', 'add_ap', 'change_channel'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: SSID visible, signal strength -45 dBm (Good)',
+                        'ping': 'Authentication failed - Check credentials',
+                        'portscan': 'WPA handshake failure - Password mismatch'
+                    }
+                },
+                {
+                    id: 'wifi_no_connect_mac',
+                    title: 'WiFi Tidak Terhubung - MAC Filtering',
+                    description: 'Laptop tidak dapat terhubung ke WiFi. SSID terdeteksi tapi gagal connect.',
+                    symptoms: 'Authentication timeout, connection failed, signal detected',
+                    affectedDevices: ['laptop'],
+                    visualChanges: { 'wifi-signal': '#F59E0B', 'laptop': '#EF4444' },
+                    statusChanges: { 'laptop-status': '🔴 Access Denied' },
+                    correctDiagnosis: 'mac_filtering',
+                    correctSolution: 'disable_mac_filter',
+                    availableDiagnosis: ['mac_filtering', 'wrong_password', 'security_mismatch', 'ap_overload', 'access_control'],
+                    availableSolutions: ['disable_mac_filter', 'check_password', 'update_security', 'add_ap', 'modify_acl'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: Strong signal, MAC address not in allowed list',
+                        'ping': 'Connection rejected - MAC filtering active',
+                        'portscan': 'Access control blocking device MAC address'
+                    }
+                },
+
+                // WiFi Slow Connection - Multiple Variations
+                {
+                    id: 'wifi_slow_interference',
+                    title: 'WiFi Lambat - Interferensi Channel',
+                    description: 'WiFi terhubung tapi sangat lambat. Browsing dan download terasa lama.',
+                    symptoms: 'High latency, low throughput, frequent timeouts',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'wifi-signal': '#F59E0B', 'laptop': '#F59E0B', 'phone': '#F59E0B' },
+                    statusChanges: { 'laptop-status': '🟡 Slow Connection', 'phone-status': '🟡 Slow' },
+                    correctDiagnosis: 'channel_interference',
+                    correctSolution: 'change_channel',
+                    availableDiagnosis: ['channel_interference', 'ap_overload', 'weak_signal', 'bandwidth_limit', 'qos_issue'],
+                    availableSolutions: ['change_channel', 'add_ap', 'boost_signal', 'increase_bandwidth', 'configure_qos'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: Multiple APs on same channel - 85% channel utilization',
+                        'ping': 'Ping results: Reply from 192.168.1.1: bytes=32 time=180ms TTL=64 (High Latency - Interference)',
+                        'bandwidth': 'Speed test: 5 Mbps (Expected: 50 Mbps) - Channel congestion'
+                    }
+                },
+                {
+                    id: 'wifi_slow_distance',
+                    title: 'WiFi Lambat - Jarak Terlalu Jauh',
+                    description: 'WiFi terhubung tapi sangat lambat. Browsing dan download terasa lama.',
+                    symptoms: 'High latency, low throughput, weak signal',
+                    affectedDevices: ['laptop'],
+                    visualChanges: { 'wifi-signal': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'laptop-status': '🟡 Weak Signal' },
+                    correctDiagnosis: 'weak_signal',
+                    correctSolution: 'boost_signal',
+                    availableDiagnosis: ['weak_signal', 'ap_placement', 'antenna_issue', 'interference', 'obstacle_blocking'],
+                    availableSolutions: ['boost_signal', 'relocate_ap', 'adjust_antenna', 'change_channel', 'add_repeater'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: Signal strength -78 dBm (Poor) - Distance/obstacle issue',
+                        'ping': 'Ping results: Reply from 192.168.1.1: bytes=32 time=220ms TTL=64 (High Latency - Weak signal)',
+                        'bandwidth': 'Speed test: 2 Mbps (Expected: 50 Mbps) - Signal degradation'
+                    }
+                },
+                {
+                    id: 'wifi_slow_overload',
+                    title: 'WiFi Lambat - AP Overload',
+                    description: 'WiFi terhubung tapi sangat lambat. Browsing dan download terasa lama.',
+                    symptoms: 'High latency, low throughput, many connected devices',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'ap-led': '#F59E0B', 'laptop': '#F59E0B', 'phone': '#F59E0B' },
+                    statusChanges: { 'ap-status': '🟡 Overloaded', 'laptop-status': '🟡 Slow', 'phone-status': '🟡 Slow' },
+                    correctDiagnosis: 'ap_overload',
+                    correctSolution: 'add_ap',
+                    availableDiagnosis: ['ap_overload', 'bandwidth_limit', 'channel_interference', 'qos_issue', 'device_limit'],
+                    availableSolutions: ['add_ap', 'increase_bandwidth', 'change_channel', 'configure_qos', 'limit_devices'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: 35 devices connected (Recommended max: 25)',
+                        'ping': 'Ping results: Reply from 192.168.1.1: bytes=32 time=150ms TTL=64 (High Latency - AP overload)',
+                        'bandwidth': 'Speed test: Shared bandwidth causing congestion'
+                    }
+                },
+
+                // WiFi Intermittent - Multiple Variations
+                {
+                    id: 'wifi_drops_heat',
+                    title: 'WiFi Putus-Putus - AP Overheating',
+                    description: 'WiFi connection sering terputus, terutama saat cuaca panas atau siang hari.',
+                    symptoms: 'Periodic disconnections, reduced range, device warm',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'ap-led': '#EF4444', 'wifi-signal': '#F59E0B' },
+                    statusChanges: { 'ap-status': '🔴 Overheating', 'laptop-status': '🟡 Unstable', 'phone-status': '🟡 Unstable' },
+                    correctDiagnosis: 'overheating',
+                    correctSolution: 'cooling_solution',
+                    availableDiagnosis: ['overheating', 'power_issue', 'firmware_bug', 'hardware_failure', 'environmental'],
+                    availableSolutions: ['cooling_solution', 'check_power', 'update_firmware', 'replace_ap', 'relocate_ap'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: Signal drops after 20-30 minutes operation',
+                        'ping': 'Ping results: Connection timeout - Thermal shutdown detected',
+                        'bandwidth': 'Performance degrades with temperature rise'
+                    }
+                },
+                {
+                    id: 'wifi_drops_power',
+                    title: 'WiFi Putus-Putus - Masalah Daya',
+                    description: 'WiFi connection sering terputus secara random, tidak ada pola waktu tertentu.',
+                    symptoms: 'Random disconnections, power fluctuations, unstable operation',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'ap-led': '#F59E0B', 'wifi-signal': '#F59E0B' },
+                    statusChanges: { 'ap-status': '🟡 Power Issue', 'laptop-status': '🟡 Unstable', 'phone-status': '🟡 Unstable' },
+                    correctDiagnosis: 'power_issue',
+                    correctSolution: 'check_power',
+                    availableDiagnosis: ['power_issue', 'overheating', 'firmware_bug', 'electrical_interference', 'ups_needed'],
+                    availableSolutions: ['check_power', 'cooling_solution', 'update_firmware', 'shield_electrical', 'install_ups'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Random timeouts correlating with power fluctuations',
+                        'portscan': 'Power supply instability detected',
+                        'bandwidth': 'Connection drops during electrical load changes'
+                    }
+                },
+                {
+                    id: 'wifi_drops_firmware',
+                    title: 'WiFi Putus-Putus - Bug Firmware',
+                    description: 'WiFi connection sering terputus setelah update firmware atau penggunaan lama.',
+                    symptoms: 'Memory leaks, periodic reboots, connection drops',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'ap-led': '#F59E0B', 'wifi-signal': '#F59E0B' },
+                    statusChanges: { 'ap-status': '🟡 Firmware Issue', 'laptop-status': '🟡 Unstable', 'phone-status': '🟡 Unstable' },
+                    correctDiagnosis: 'firmware_bug',
+                    correctSolution: 'update_firmware',
+                    availableDiagnosis: ['firmware_bug', 'memory_leak', 'software_conflict', 'configuration_error', 'hardware_compatibility'],
+                    availableSolutions: ['update_firmware', 'factory_reset', 'rollback_firmware', 'reconfigure_ap', 'replace_ap'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: AP reboots detected, uptime resets',
+                        'ping': 'Ping results: Periodic connection resets every 2-3 hours',
+                        'portscan': 'Firmware version shows known stability issues'
+                    }
+                }
+            ],
+            wifi: [
+                {
+                    id: 'wifi_interference',
+                    title: 'Interferensi Channel WiFi',
+                    description: 'Koneksi WiFi lambat dan sering terputus. Banyak perangkat mengalami masalah yang sama.',
+                    symptoms: 'Signal strength baik tapi throughput rendah, frequent disconnections',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'wifi-signal': '#F59E0B', 'laptop': '#F59E0B', 'phone': '#F59E0B' },
+                    statusChanges: { 'laptop-status': '🟡 Poor Connection', 'phone-status': '🟡 Slow' },
+                    correctDiagnosis: 'channel_interference',
+                    correctSolution: 'change_channel',
+                    availableDiagnosis: ['channel_interference', 'ap_overload', 'weak_signal', 'security_issue'],
+                    availableSolutions: ['change_channel', 'add_ap', 'boost_signal', 'update_security'],
+                    diagnosticClues: {
+                        'wifiscan': 'Multiple APs detected on channel 6 - High interference',
+                        'bandwidth': 'Speed test: 5 Mbps (Expected: 50 Mbps)'
+                    }
+                },
+                {
+                    id: 'ap_overheating',
+                    title: 'Access Point Overheating',
+                    description: 'WiFi connection drops setelah beberapa jam penggunaan, terutama siang hari.',
+                    symptoms: 'Periodic disconnections, reduced range, device feels hot',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'ap-led': '#EF4444', 'wifi-signal': '#EF4444' },
+                    statusChanges: { 'ap-status': '🔴 Overheating', 'laptop-status': '🔴 Disconnected', 'phone-status': '🔴 Disconnected' },
+                    correctDiagnosis: 'overheating',
+                    correctSolution: 'cooling_solution',
+                    availableDiagnosis: ['overheating', 'power_issue', 'firmware_bug', 'hardware_failure'],
+                    availableSolutions: ['cooling_solution', 'check_power', 'update_firmware', 'replace_ap'],
+                    diagnosticClues: {
+                        'ping': 'Request timeout - Access Point unreachable',
+                        'wifiscan': 'No networks detected'
+                    }
+                },
+                {
+                    id: 'weak_signal',
+                    title: 'Sinyal WiFi Lemah',
+                    description: 'Perangkat di ujung ruangan sulit terhubung WiFi. Signal strength sangat rendah.',
+                    symptoms: 'RSSI rendah (-80 dBm), frequent reconnections, slow data transfer',
+                    affectedDevices: ['laptop'],
+                    visualChanges: { 'wifi-signal': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'laptop-status': '🟡 Weak Signal' },
+                    correctDiagnosis: 'weak_signal',
+                    correctSolution: 'boost_signal',
+                    availableDiagnosis: ['weak_signal', 'ap_placement', 'antenna_issue', 'interference'],
+                    availableSolutions: ['boost_signal', 'relocate_ap', 'adjust_antenna', 'change_channel'],
+                    diagnosticClues: {
+                        'wifiscan': 'Signal strength: -78 dBm (Poor)',
+                        'ping': 'Ping results: Reply from 192.168.1.1: bytes=32 time=180ms TTL=64 (High Latency due to weak signal)'
+                    }
+                },
+                {
+                    id: 'ap_overload',
+                    title: 'Access Point Overload',
+                    description: 'Terlalu banyak device terhubung ke satu AP. Koneksi menjadi lambat untuk semua user.',
+                    symptoms: 'Bandwidth terbagi, high latency, authentication delays',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'ap-led': '#F59E0B', 'laptop': '#F59E0B', 'phone': '#F59E0B' },
+                    statusChanges: { 'ap-status': '🟡 Overloaded', 'laptop-status': '🟡 Slow', 'phone-status': '🟡 Slow' },
+                    correctDiagnosis: 'ap_overload',
+                    correctSolution: 'add_ap',
+                    availableDiagnosis: ['ap_overload', 'bandwidth_limit', 'channel_interference', 'qos_issue'],
+                    availableSolutions: ['add_ap', 'increase_bandwidth', 'change_channel', 'configure_qos'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Reply from 192.168.1.1: bytes=32 time=120ms TTL=64 (High Latency due to AP overload)',
+                        'wifiscan': 'Connected devices: 45 (Recommended max: 25)',
+                        'bandwidth': 'Shared bandwidth causing congestion'
+                    }
+                },
+                {
+                    id: 'security_breach',
+                    title: 'Keamanan WiFi Bermasalah',
+                    description: 'Terdeteksi aktivitas mencurigakan di jaringan WiFi. Mungkin ada unauthorized access.',
+                    symptoms: 'Unknown devices connected, unusual traffic patterns, slow performance',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'wifi-signal': '#EF4444', 'laptop': '#F59E0B', 'phone': '#F59E0B' },
+                    statusChanges: { 'laptop-status': '🟡 Security Risk', 'phone-status': '🟡 Security Risk' },
+                    correctDiagnosis: 'security_issue',
+                    correctSolution: 'update_security',
+                    availableDiagnosis: ['security_issue', 'malware_infection', 'unauthorized_access', 'weak_encryption'],
+                    availableSolutions: ['update_security', 'scan_malware', 'block_devices', 'strengthen_encryption'],
+                    diagnosticClues: {
+                        'wifiscan': 'Unknown MAC addresses detected in network',
+                        'bandwidth': 'Unusual traffic patterns detected'
+                    }
+                }
+            ],
+            mixed: [
+                // Network Service Issues - Multiple Variations
+                {
+                    id: 'dhcp_pool_exhausted',
+                    title: 'DHCP Pool Habis',
+                    description: 'Perangkat baru tidak bisa mendapat IP address. Perangkat lama masih normal.',
+                    symptoms: 'APIPA addresses (169.254.x.x), new devices cannot connect',
+                    affectedDevices: ['laptop'],
+                    visualChanges: { 'router-led': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'router-status': '🟡 DHCP Pool Full', 'laptop-status': '🟡 No IP' },
+                    correctDiagnosis: 'dhcp_pool_exhausted',
+                    correctSolution: 'expand_dhcp_pool',
+                    availableDiagnosis: ['dhcp_pool_exhausted', 'dhcp_failure', 'ip_conflict', 'router_overload', 'lease_timeout'],
+                    availableSolutions: ['expand_dhcp_pool', 'restart_dhcp', 'resolve_conflict', 'restart_router', 'reduce_lease_time'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: APIPA address 169.254.1.100 - No DHCP lease available',
+                        'portscan': 'DHCP server responding but no available addresses in pool',
+                        'bandwidth': 'DHCP pool utilization: 100% (254/254 addresses used)'
+                    }
+                },
+                {
+                    id: 'dhcp_server_down',
+                    title: 'DHCP Server Mati',
+                    description: 'Semua perangkat yang restart tidak bisa mendapat IP address otomatis.',
+                    symptoms: 'APIPA addresses (169.254.x.x), DHCP service not responding',
+                    affectedDevices: ['pc2', 'laptop'],
+                    visualChanges: { 'router-led': '#EF4444', 'pc2': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'router-status': '🔴 DHCP Down', 'pc2-status': '🟡 No IP', 'laptop-status': '🟡 No IP' },
+                    correctDiagnosis: 'dhcp_failure',
+                    correctSolution: 'restart_dhcp',
+                    availableDiagnosis: ['dhcp_failure', 'router_crash', 'service_stopped', 'configuration_error', 'memory_issue'],
+                    availableSolutions: ['restart_dhcp', 'restart_router', 'start_service', 'fix_config', 'clear_memory'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: APIPA addresses detected - DHCP server unreachable',
+                        'portscan': 'Port scan results: Port 67 (DHCP) not responding - Service down',
+                        'traceroute': 'DHCP discover packets not acknowledged'
+                    }
+                },
+                {
+                    id: 'dhcp_ip_conflict',
+                    title: 'DHCP IP Conflict',
+                    description: 'Beberapa perangkat mendapat IP yang sama, menyebabkan konflik jaringan.',
+                    symptoms: 'Duplicate IP addresses, intermittent connectivity, ARP conflicts',
+                    affectedDevices: ['pc1', 'pc2'],
+                    visualChanges: { 'router-led': '#F59E0B', 'pc1': '#F59E0B', 'pc2': '#F59E0B' },
+                    statusChanges: { 'router-status': '🟡 IP Conflict', 'pc1-status': '🟡 IP Conflict', 'pc2-status': '🟡 IP Conflict' },
+                    correctDiagnosis: 'ip_conflict',
+                    correctSolution: 'resolve_conflict',
+                    availableDiagnosis: ['ip_conflict', 'dhcp_malfunction', 'static_ip_overlap', 'arp_poisoning', 'duplicate_mac'],
+                    availableSolutions: ['resolve_conflict', 'restart_dhcp', 'check_static_ips', 'clear_arp_table', 'check_mac_addresses'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Duplicate IP 192.168.1.100 detected - ARP conflict',
+                        'portscan': 'Port scan results: Multiple MAC addresses for same IP',
+                        'bandwidth': 'Network instability due to IP address conflicts'
+                    }
+                },
+
+                // DNS Issues - Multiple Variations
+                {
+                    id: 'dns_server_unreachable',
+                    title: 'DNS Server Tidak Dapat Dijangkau',
+                    description: 'Internet bisa diakses dengan IP tapi tidak dengan nama domain. DNS server down.',
+                    symptoms: 'Can ping 8.8.8.8 but not google.com, DNS timeout errors',
+                    affectedDevices: ['pc1', 'pc2', 'laptop'],
+                    visualChanges: { 'router-led': '#F59E0B', 'pc1': '#F59E0B', 'pc2': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'router-status': '🟡 DNS Issue', 'pc1-status': '🟡 DNS Error', 'pc2-status': '🟡 DNS Error', 'laptop-status': '🟡 DNS Error' },
+                    correctDiagnosis: 'dns_server_unreachable',
+                    correctSolution: 'change_dns_server',
+                    availableDiagnosis: ['dns_server_unreachable', 'isp_dns_down', 'firewall_blocking', 'router_dns_config', 'internet_connectivity'],
+                    availableSolutions: ['change_dns_server', 'contact_isp', 'check_firewall', 'reconfigure_router', 'test_internet'],
+                    diagnosticClues: {
+                        'ping': 'Ping 8.8.8.8: Success (4ms), Ping google.com: DNS resolution failed',
+                        'traceroute': 'Traceroute to DNS server: Request timeout',
+                        'portscan': 'Port 53 (DNS) unreachable on configured DNS servers'
+                    }
+                },
+                {
+                    id: 'dns_cache_poisoned',
+                    title: 'DNS Cache Terkontaminasi',
+                    description: 'Beberapa website mengarah ke alamat yang salah. DNS cache bermasalah.',
+                    symptoms: 'Wrong website redirections, inconsistent DNS responses',
+                    affectedDevices: ['pc1', 'pc2', 'laptop'],
+                    visualChanges: { 'router-led': '#F59E0B', 'pc1': '#F59E0B', 'pc2': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'router-status': '🟡 DNS Cache Issue', 'pc1-status': '🟡 DNS Poisoned', 'pc2-status': '🟡 DNS Poisoned', 'laptop-status': '🟡 DNS Poisoned' },
+                    correctDiagnosis: 'dns_cache_poisoned',
+                    correctSolution: 'flush_dns_cache',
+                    availableDiagnosis: ['dns_cache_poisoned', 'malware_redirect', 'router_compromised', 'dns_hijacking', 'configuration_error'],
+                    availableSolutions: ['flush_dns_cache', 'scan_malware', 'reset_router', 'change_dns_server', 'check_hosts_file'],
+                    diagnosticClues: {
+                        'ping': 'Ping google.com: Resolves to unexpected IP address',
+                        'portscan': 'DNS responses inconsistent - Cache contamination suspected',
+                        'traceroute': 'DNS queries returning incorrect IP mappings'
+                    }
+                },
+
+                // Network Performance Issues - Multiple Variations
+                {
+                    id: 'broadcast_storm_loop',
+                    title: 'Broadcast Storm - Network Loop',
+                    description: 'Jaringan sangat lambat karena ada loop yang menyebabkan broadcast storm.',
+                    symptoms: 'Network congestion, high broadcast traffic, switching loop',
+                    affectedDevices: ['pc1', 'pc2', 'pc3', 'laptop'],
+                    visualChanges: { 'switch-led': '#EF4444', 'pc1': '#F59E0B', 'pc2': '#F59E0B', 'pc3': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'switch-status': '🔴 Loop Detected', 'pc1-status': '🟡 Slow', 'pc2-status': '🟡 Slow', 'pc3-status': '🟡 Slow', 'laptop-status': '🟡 Slow' },
+                    correctDiagnosis: 'network_loop',
+                    correctSolution: 'break_loop',
+                    availableDiagnosis: ['network_loop', 'broadcast_storm', 'stp_failure', 'cable_loop', 'switch_malfunction'],
+                    availableSolutions: ['break_loop', 'enable_stp', 'disconnect_loop_cable', 'restart_switch', 'check_topology'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: Severe packet loss due to network loop saturation',
+                        'bandwidth': 'Network utilization: 99% - Broadcast storm from switching loop',
+                        'portscan': 'Port scan results: MAC address table flapping - Loop detected'
+                    }
+                },
+                {
+                    id: 'broadcast_storm_malware',
+                    title: 'Broadcast Storm - Malware',
+                    description: 'Jaringan sangat lambat karena ada malware yang mengirim traffic berlebihan.',
+                    symptoms: 'Network congestion, suspicious traffic patterns, infected device',
+                    affectedDevices: ['pc1', 'pc2', 'pc3', 'laptop'],
+                    visualChanges: { 'switch-led': '#EF4444', 'pc2': '#EF4444', 'pc1': '#F59E0B', 'pc3': '#F59E0B', 'laptop': '#F59E0B' },
+                    statusChanges: { 'switch-status': '🔴 High Traffic', 'pc2-status': '🔴 Infected', 'pc1-status': '🟡 Slow', 'pc3-status': '🟡 Slow', 'laptop-status': '🟡 Slow' },
+                    correctDiagnosis: 'malware_spread',
+                    correctSolution: 'scan_malware',
+                    availableDiagnosis: ['malware_spread', 'virus_infection', 'botnet_activity', 'ddos_attack', 'compromised_device'],
+                    availableSolutions: ['scan_malware', 'isolate_infected', 'update_antivirus', 'block_traffic', 'reinstall_system'],
+                    diagnosticClues: {
+                        'ping': 'Ping results: High latency from PC2 generating excessive traffic',
+                        'bandwidth': 'Bandwidth usage: PC2 consuming 90% of network capacity',
+                        'portscan': 'Port scan results: Suspicious outbound connections from PC2'
+                    }
+                },
+
+                // Security Issues - Multiple Variations
+                {
+                    id: 'unauthorized_access_weak_password',
+                    title: 'Akses Tidak Sah - Password Lemah',
+                    description: 'Terdeteksi perangkat asing terhubung ke jaringan. Kemungkinan password WiFi bocor.',
+                    symptoms: 'Unknown devices connected, unusual traffic, security breach',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'wifi-signal': '#EF4444', 'ap-led': '#EF4444', 'laptop': '#F59E0B', 'phone': '#F59E0B' },
+                    statusChanges: { 'ap-status': '🔴 Security Breach', 'laptop-status': '🟡 Security Risk', 'phone-status': '🟡 Security Risk' },
+                    correctDiagnosis: 'weak_password',
+                    correctSolution: 'change_strong_password',
+                    availableDiagnosis: ['weak_password', 'password_cracked', 'wps_vulnerability', 'social_engineering', 'insider_threat'],
+                    availableSolutions: ['change_strong_password', 'disable_wps', 'enable_mac_filtering', 'update_security', 'monitor_access'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: 3 unknown MAC addresses connected to network',
+                        'ping': 'Unusual traffic patterns from unauthorized devices',
+                        'portscan': 'Security audit: Weak password policy detected'
+                    }
+                },
+                {
+                    id: 'unauthorized_access_wps',
+                    title: 'Akses Tidak Sah - WPS Vulnerability',
+                    description: 'Terdeteksi perangkat asing terhubung melalui WPS. Fitur WPS dieksploitasi.',
+                    symptoms: 'Unknown devices connected via WPS, security vulnerability',
+                    affectedDevices: ['laptop', 'phone'],
+                    visualChanges: { 'wifi-signal': '#EF4444', 'ap-led': '#EF4444', 'laptop': '#F59E0B', 'phone': '#F59E0B' },
+                    statusChanges: { 'ap-status': '🔴 WPS Compromised', 'laptop-status': '🟡 Security Risk', 'phone-status': '🟡 Security Risk' },
+                    correctDiagnosis: 'wps_vulnerability',
+                    correctSolution: 'disable_wps',
+                    availableDiagnosis: ['wps_vulnerability', 'wps_brute_force', 'pin_cracked', 'protocol_weakness', 'configuration_error'],
+                    availableSolutions: ['disable_wps', 'change_wps_pin', 'update_firmware', 'enable_mac_filtering', 'monitor_connections'],
+                    diagnosticClues: {
+                        'wifiscan': 'WiFi scan: WPS connections from unknown devices detected',
+                        'portscan': 'WPS PIN vulnerability - Multiple connection attempts',
+                        'ping': 'Unauthorized access through WPS protocol exploitation'
+                    }
+                },
+
+                // Infrastructure Failures - Multiple Variations
+                {
+                    id: 'power_surge_selective',
+                    title: 'Lonjakan Listrik - Kerusakan Selektif',
+                    description: 'Setelah badai petir, beberapa port switch tidak berfungsi tapi yang lain normal.',
+                    symptoms: 'Partial device failures, some ports dead, selective damage',
+                    affectedDevices: ['pc2', 'pc3'],
+                    visualChanges: { 'cable2': '#EF4444', 'cable3': '#EF4444', 'pc2': '#EF4444', 'pc3': '#EF4444', 'switch-led': '#F59E0B' },
+                    statusChanges: { 'pc2-status': '🔴 No Link', 'pc3-status': '🔴 No Link', 'switch-status': '🟡 Partial Failure' },
+                    correctDiagnosis: 'selective_port_damage',
+                    correctSolution: 'replace_switch',
+                    availableDiagnosis: ['selective_port_damage', 'power_surge', 'port_failure', 'electrical_damage', 'lightning_strike'],
+                    availableSolutions: ['replace_switch', 'use_working_ports', 'install_surge_protector', 'check_electrical', 'temporary_hub'],
+                    diagnosticClues: {
+                        'cabletest': 'Cable test: Cables OK, but switch ports 2-3 not responding',
+                        'ping': 'Ping results: PC1 OK, PC2-PC3 unreachable - Selective port failure',
+                        'portscan': 'Port scan results: Ports 2-3 hardware failure, ports 1,4-24 OK'
+                    }
+                },
+                {
+                    id: 'ups_battery_dead',
+                    title: 'UPS Battery Habis',
+                    description: 'Setelah pemadaman listrik, jaringan mati total karena UPS tidak berfungsi.',
+                    symptoms: 'Complete network outage, UPS not providing backup power',
+                    affectedDevices: ['pc1', 'pc2', 'pc3', 'laptop', 'phone'],
+                    visualChanges: { 
+                        'router-led': '#EF4444', 'switch-led': '#EF4444', 'ap-led': '#EF4444',
+                        'pc1': '#EF4444', 'pc2': '#EF4444', 'pc3': '#EF4444', 'laptop': '#EF4444', 'phone': '#EF4444',
+                        'wifi-signal': '#EF4444'
+                    },
+                    statusChanges: { 
+                        'router-status': '🔴 No Power', 'switch-status': '🔴 No Power', 'ap-status': '🔴 No Power',
+                        'pc1-status': '🔴 Network Down', 'pc2-status': '🔴 Network Down', 'pc3-status': '🔴 Network Down',
+                        'laptop-status': '🔴 No Network', 'phone-status': '🔴 No WiFi'
+                    },
+                    correctDiagnosis: 'ups_failure',
+                    correctSolution: 'replace_ups_battery',
+                    availableDiagnosis: ['ups_failure', 'power_outage', 'battery_dead', 'electrical_failure', 'circuit_breaker'],
+                    availableSolutions: ['replace_ups_battery', 'check_main_power', 'reset_circuit_breaker', 'bypass_ups', 'generator_backup'],
+                    diagnosticClues: {
+                        'ping': 'Request timeout - All network infrastructure powered down',
+                        'portscan': 'No response from any network devices - Power failure',
+                        'bandwidth': 'Network completely unavailable - UPS battery exhausted'
+                    }
+                }
+            ]
+        };
+
+        // Diagnosis and solution options with technical explanations
+        const diagnosisOptions = {
+            'loose_cable': 'Kabel longgar atau tidak terpasang dengan baik',
+            'port_failure': 'Port switch mengalami kerusakan hardware',
+            'cable_damage': 'Kabel UTP mengalami kerusakan fisik (terjepit/putus)',
+            'cable_degradation': 'Cable Degradation - kabel mengalami penurunan kualitas sinyal',
+            'duplex_mismatch': 'Duplex Mismatch - ketidakcocokan mode komunikasi (full/half duplex)',
+            'switch_overload': 'Switch Overload - beban kerja switch melebihi kapasitas',
+            'channel_interference': 'Interferensi Channel WiFi - gangguan frekuensi dari AP lain',
+            'overheating': 'Overheating - perangkat terlalu panas akibat ventilasi buruk',
+            'weak_signal': 'Weak Signal - kekuatan sinyal WiFi terlalu lemah (RSSI rendah)',
+            'ap_overload': 'AP Overload - terlalu banyak device terhubung ke satu Access Point',
+            'security_issue': 'Security Issue - masalah keamanan jaringan WiFi',
+            'power_damage': 'Power Damage - kerusakan akibat lonjakan listrik (power surge)',
+            'dhcp_failure': 'DHCP Failure - server DHCP tidak dapat memberikan IP address',
+            'dhcp_pool_exhausted': 'DHCP Pool Exhausted - pool alamat IP DHCP sudah habis',
+            'dns_failure': 'DNS Failure - server DNS tidak dapat menerjemahkan nama domain',
+            'dns_server_unreachable': 'DNS Server Unreachable - server DNS tidak dapat dijangkau',
+            'dns_cache_poisoned': 'DNS Cache Poisoned - cache DNS terkontaminasi data salah',
+            'broadcast_storm': 'Broadcast Storm - traffic broadcast berlebihan yang membanjiri jaringan',
+            'network_loop': 'Network Loop - terdapat loop pada topologi jaringan',
+            'vlan_config': 'VLAN Misconfiguration - kesalahan konfigurasi Virtual LAN',
+            'wrong_config': 'Wrong Configuration - kesalahan pengaturan jaringan',
+            'wrong_password': 'Wrong Password - password WiFi salah atau tidak sesuai',
+            'mac_filtering': 'MAC Filtering - perangkat diblokir oleh MAC address filtering',
+            'wps_vulnerability': 'WPS Vulnerability - kerentanan pada fitur WPS',
+            'weak_password': 'Weak Password - password WiFi terlalu lemah dan mudah ditebak',
+            'interference': 'Electromagnetic Interference - gangguan elektromagnetik',
+            'power_issue': 'Power Issue - masalah catu daya perangkat',
+            'power_fluctuation': 'Power Fluctuation - fluktuasi tegangan listrik',
+            'firmware_bug': 'Firmware Bug - bug pada firmware perangkat',
+            'hardware_failure': 'Hardware Failure - kerusakan komponen hardware',
+            'ap_placement': 'AP Placement Issue - penempatan Access Point tidak optimal',
+            'antenna_issue': 'Antenna Issue - masalah pada antena perangkat',
+            'bandwidth_limit': 'Bandwidth Limitation - keterbatasan bandwidth jaringan',
+            'qos_issue': 'QoS Issue - masalah Quality of Service',
+            'malware_infection': 'Malware Infection - infeksi malware pada jaringan',
+            'malware_spread': 'Malware Spreading - penyebaran malware di jaringan',
+            'unauthorized_access': 'Unauthorized Access - akses tidak sah ke jaringan',
+            'weak_encryption': 'Weak Encryption - enkripsi keamanan yang lemah',
+            'multiple_failures': 'Multiple Device Failures - kegagalan beberapa perangkat',
+            'electrical_issue': 'Electrical Issue - masalah sistem kelistrikan',
+            'surge_damage': 'Surge Damage - kerusakan akibat lonjakan tegangan',
+            'ip_conflict': 'IP Conflict - konflik alamat IP pada jaringan',
+            'router_overload': 'Router Overload - beban router melebihi kapasitas',
+            'network_config': 'Network Configuration Error - kesalahan konfigurasi jaringan',
+            'isp_issue': 'ISP Issue - masalah dari penyedia layanan internet',
+            'router_config': 'Router Configuration Error - kesalahan konfigurasi router',
+            'firewall_block': 'Firewall Blocking - pemblokiran oleh firewall',
+            'loop_detected': 'Network Loop - terdeteksi loop pada jaringan',
+            'switch_malfunction': 'Switch Malfunction - kerusakan fungsi switch',
+            'acl_blocking': 'ACL Blocking - pemblokiran oleh Access Control List',
+            'routing_issue': 'Routing Issue - masalah routing jaringan',
+            'switch_config': 'Switch Configuration Error - kesalahan konfigurasi switch',
+            'nic_failure': 'NIC Failure - Network Interface Card mengalami kerusakan',
+            'nic_failing': 'NIC Failing - Network Interface Card mulai bermasalah',
+            'nic_issue': 'NIC Issue - masalah pada Network Interface Card',
+            'port_disabled': 'Port Disabled - port switch dalam kondisi disabled',
+            'vlan_mismatch': 'VLAN Mismatch - ketidakcocokan konfigurasi VLAN',
+            'switch_port_issue': 'Switch Port Issue - masalah pada port switch tertentu',
+            'port_intermittent': 'Port Intermittent - port switch bekerja tidak stabil',
+            'electrical_interference': 'Electrical Interference - gangguan listrik pada jaringan',
+            'security_mismatch': 'Security Mismatch - ketidakcocokan pengaturan keamanan',
+            'signal_weak': 'Signal Weak - sinyal WiFi lemah',
+            'access_control': 'Access Control - pembatasan akses jaringan',
+            'obstacle_blocking': 'Obstacle Blocking - halangan menghalangi sinyal WiFi',
+            'device_limit': 'Device Limit - batas maksimal perangkat tercapai',
+            'environmental': 'Environmental Issue - masalah lingkungan (suhu, kelembaban)',
+            'memory_leak': 'Memory Leak - kebocoran memori pada perangkat',
+            'software_conflict': 'Software Conflict - konflik perangkat lunak',
+            'configuration_error': 'Configuration Error - kesalahan konfigurasi umum',
+            'hardware_compatibility': 'Hardware Compatibility - masalah kompatibilitas hardware',
+            'selective_port_damage': 'Selective Port Damage - kerusakan pada port tertentu saja',
+            'ups_failure': 'UPS Failure - kegagalan sistem UPS (Uninterruptible Power Supply)',
+            'ups_needed': 'UPS Needed - diperlukan instalasi UPS',
+            'dhcp_malfunction': 'DHCP Malfunction - kerusakan fungsi DHCP server',
+            'static_ip_overlap': 'Static IP Overlap - tumpang tindih IP statis dengan DHCP',
+            'arp_poisoning': 'ARP Poisoning - serangan ARP poisoning',
+            'duplicate_mac': 'Duplicate MAC - duplikasi MAC address',
+            'isp_dns_down': 'ISP DNS Down - DNS server ISP mengalami gangguan',
+            'firewall_blocking': 'Firewall Blocking - firewall memblokir koneksi',
+            'router_dns_config': 'Router DNS Config - kesalahan konfigurasi DNS di router',
+            'internet_connectivity': 'Internet Connectivity - masalah konektivitas internet',
+            'malware_redirect': 'Malware Redirect - malware mengalihkan DNS',
+            'router_compromised': 'Router Compromised - router telah dikompromikan',
+            'dns_hijacking': 'DNS Hijacking - pembajakan DNS',
+            'stp_failure': 'STP Failure - kegagalan Spanning Tree Protocol',
+            'cable_loop': 'Cable Loop - loop fisik pada kabel',
+            'virus_infection': 'Virus Infection - infeksi virus pada jaringan',
+            'botnet_activity': 'Botnet Activity - aktivitas botnet terdeteksi',
+            'ddos_attack': 'DDoS Attack - serangan Distributed Denial of Service',
+            'compromised_device': 'Compromised Device - perangkat telah dikompromikan',
+            'password_cracked': 'Password Cracked - password telah berhasil dipecahkan',
+            'social_engineering': 'Social Engineering - serangan rekayasa sosial',
+            'insider_threat': 'Insider Threat - ancaman dari dalam organisasi',
+            'wps_brute_force': 'WPS Brute Force - serangan brute force pada WPS',
+            'pin_cracked': 'PIN Cracked - PIN WPS berhasil dipecahkan',
+            'protocol_weakness': 'Protocol Weakness - kelemahan protokol',
+            'electrical_damage': 'Electrical Damage - kerusakan akibat masalah listrik',
+            'lightning_strike': 'Lightning Strike - kerusakan akibat sambaran petir',
+            'power_outage': 'Power Outage - pemadaman listrik',
+            'battery_dead': 'Battery Dead - baterai UPS habis',
+            'electrical_failure': 'Electrical Failure - kegagalan sistem listrik',
+            'circuit_breaker': 'Circuit Breaker - pemutus arus tersandung',
+            'router_crash': 'Router Crash - router mengalami crash',
+            'service_stopped': 'Service Stopped - layanan DHCP berhenti',
+            'memory_issue': 'Memory Issue - masalah memori perangkat',
+            'lease_timeout': 'Lease Timeout - timeout lease DHCP',
+            'network_congestion': 'Network Congestion - kemacetan jaringan'
+        };
+
+        const solutionOptions = {
+            'reconnect_cable': 'Reconnect Cable - lepas dan pasang kembali kabel dengan benar',
+            'change_port': 'Change Port - pindahkan kabel ke port switch yang lain',
+            'replace_cable': 'Replace Cable - ganti kabel UTP dengan yang baru',
+            'fix_duplex': 'Fix Duplex Setting - atur ulang mode duplex (auto-negotiation)',
+            'upgrade_switch': 'Upgrade Switch - ganti switch dengan kapasitas lebih besar',
+            'change_channel': 'Change WiFi Channel - ubah channel WiFi ke yang tidak crowded (1,6,11)',
+            'cooling_solution': 'Improve Cooling - perbaiki ventilasi dan sistem pendingin',
+            'boost_signal': 'Boost Signal - tingkatkan kekuatan sinyal WiFi',
+            'add_ap': 'Add Access Point - tambah AP untuk mengurangi beban',
+            'update_security': 'Update Security - perbarui pengaturan keamanan WiFi',
+            'replace_components': 'Replace Components - ganti komponen yang rusak',
+            'restart_dhcp': 'Restart DHCP Service - restart layanan DHCP server',
+            'expand_dhcp_pool': 'Expand DHCP Pool - perluas range alamat IP DHCP',
+            'fix_dns': 'Fix DNS Settings - perbaiki pengaturan DNS (8.8.8.8, 1.1.1.1)',
+            'change_dns_server': 'Change DNS Server - ganti ke DNS server yang reliable',
+            'flush_dns_cache': 'Flush DNS Cache - bersihkan cache DNS yang terkontaminasi',
+            'isolate_broadcast': 'Isolate Broadcast Storm - isolasi sumber broadcast storm',
+            'break_loop': 'Break Network Loop - putus loop jaringan dengan STP',
+            'fix_vlan': 'Fix VLAN Configuration - perbaiki konfigurasi VLAN',
+            'check_config': 'Check Configuration - periksa dan perbaiki konfigurasi',
+            'check_password': 'Check Password - verifikasi dan perbaiki password WiFi',
+            'disable_mac_filter': 'Disable MAC Filter - nonaktifkan MAC address filtering',
+            'disable_wps': 'Disable WPS - nonaktifkan fitur WPS untuk keamanan',
+            'change_strong_password': 'Change Strong Password - ganti dengan password yang kuat',
+            'shield_cable': 'Shield Cable - gunakan kabel bershield untuk mengurangi interferensi',
+            'check_power': 'Check Power Supply - periksa catu daya perangkat',
+            'update_firmware': 'Update Firmware - perbarui firmware perangkat',
+            'replace_ap': 'Replace Access Point - ganti Access Point yang rusak',
+            'relocate_ap': 'Relocate AP - pindahkan posisi Access Point',
+            'adjust_antenna': 'Adjust Antenna - atur posisi dan orientasi antena',
+            'add_repeater': 'Add Repeater - tambah WiFi repeater untuk memperluas jangkauan',
+            'increase_bandwidth': 'Increase Bandwidth - tingkatkan bandwidth jaringan',
+            'configure_qos': 'Configure QoS - atur Quality of Service untuk prioritas traffic',
+            'limit_devices': 'Limit Devices - batasi jumlah perangkat yang terhubung',
+            'optimize_traffic': 'Optimize Traffic - optimasi alur traffic jaringan',
+            'scan_malware': 'Scan Malware - lakukan scanning dan pembersihan malware',
+            'isolate_infected': 'Isolate Infected Device - isolasi perangkat yang terinfeksi',
+            'update_antivirus': 'Update Antivirus - perbarui database antivirus',
+            'block_traffic': 'Block Suspicious Traffic - blokir traffic yang mencurigakan',
+            'reinstall_system': 'Reinstall System - install ulang sistem operasi',
+            'block_devices': 'Block Unauthorized Devices - blokir perangkat tidak sah',
+            'strengthen_encryption': 'Strengthen Encryption - gunakan enkripsi WPA3',
+            'enable_mac_filtering': 'Enable MAC Filtering - aktifkan MAC address filtering',
+            'monitor_access': 'Monitor Access - pantau akses jaringan secara real-time',
+            'monitor_connections': 'Monitor Connections - pantau koneksi perangkat',
+            'change_wps_pin': 'Change WPS PIN - ganti PIN WPS dengan yang baru',
+            'install_ups': 'Install UPS - pasang Uninterruptible Power Supply',
+            'check_electrical': 'Check Electrical System - periksa sistem kelistrikan',
+            'surge_protection': 'Install Surge Protection - pasang pelindung lonjakan listrik',
+            'replace_switch': 'Replace Switch - ganti switch yang rusak',
+            'use_working_ports': 'Use Working Ports - gunakan port yang masih berfungsi',
+            'install_surge_protector': 'Install Surge Protector - pasang surge protector',
+            'temporary_hub': 'Temporary Hub - gunakan hub sementara sebagai pengganti',
+            'replace_ups_battery': 'Replace UPS Battery - ganti baterai UPS yang habis',
+            'check_main_power': 'Check Main Power - periksa sumber listrik utama',
+            'reset_circuit_breaker': 'Reset Circuit Breaker - reset pemutus arus listrik',
+            'bypass_ups': 'Bypass UPS - lewati UPS sementara untuk emergency',
+            'generator_backup': 'Generator Backup - gunakan generator sebagai backup',
+            'resolve_conflict': 'Resolve IP Conflict - selesaikan konflik alamat IP',
+            'check_static_ips': 'Check Static IPs - periksa konfigurasi IP statis',
+            'clear_arp_table': 'Clear ARP Table - bersihkan tabel ARP',
+            'check_mac_addresses': 'Check MAC Addresses - verifikasi MAC address perangkat',
+            'restart_router': 'Restart Router - restart router untuk reset konfigurasi',
+            'start_service': 'Start Service - jalankan layanan yang berhenti',
+            'fix_config': 'Fix Configuration - perbaiki konfigurasi yang salah',
+            'clear_memory': 'Clear Memory - bersihkan memori perangkat',
+            'reduce_lease_time': 'Reduce Lease Time - kurangi waktu lease DHCP',
+            'reconfigure_network': 'Reconfigure Network - konfigurasi ulang pengaturan jaringan',
+            'contact_isp': 'Contact ISP - hubungi penyedia layanan internet',
+            'reconfigure_router': 'Reconfigure Router - konfigurasi ulang router',
+            'test_internet': 'Test Internet - test konektivitas internet',
+            'check_firewall': 'Check Firewall Settings - periksa pengaturan firewall',
+            'check_hosts_file': 'Check Hosts File - periksa file hosts sistem',
+            'enable_stp': 'Enable STP - aktifkan Spanning Tree Protocol',
+            'disconnect_loop_cable': 'Disconnect Loop Cable - putuskan kabel yang menyebabkan loop',
+            'check_topology': 'Check Topology - periksa topologi jaringan',
+            'restart_switch': 'Restart Switch - restart switch untuk reset',
+            'modify_acl': 'Modify ACL - ubah Access Control List',
+            'configure_routing': 'Configure Routing - atur routing antar VLAN',
+            'reset_switch_config': 'Reset Switch Config - reset konfigurasi switch ke default',
+            'replace_nic': 'Replace NIC - ganti Network Interface Card',
+            'enable_port': 'Enable Port - aktifkan port yang disabled',
+            'fix_vlan': 'Fix VLAN - perbaiki konfigurasi VLAN',
+            'reset_port_config': 'Reset Port Config - reset konfigurasi port',
+            'shield_electrical': 'Shield Electrical - lindungi dari gangguan listrik',
+            'factory_reset': 'Factory Reset - reset perangkat ke pengaturan pabrik',
+            'rollback_firmware': 'Rollback Firmware - kembalikan ke firmware versi sebelumnya',
+            'reconfigure_ap': 'Reconfigure AP - konfigurasi ulang Access Point'
+        };
+
+        // Interactive simulation functions
+        function startScenario(type) {
+            currentScenario = type;
+            const scenarios = problemScenarios[type];
+            currentProblem = scenarios[Math.floor(Math.random() * scenarios.length)];
+            
+            // Reset network status
+            resetNetworkStatus();
+            
+            // Apply problem effects
+            applyProblemEffects(currentProblem);
+            
+            // Show problem description
+            showProblemDescription(currentProblem);
+            
+            // Show diagnosis options
+            showDiagnosisOptions();
+            
+            addToLog('diagnostic-log', `🎯 Skenario dimulai: ${currentProblem.title}`, 'text-cyan-400');
+            addToLog('diagnostic-log', `📋 ${currentProblem.description}`, 'text-yellow-400');
+        }
+
+        function resetNetworkStatus() {
+            // Reset all device statuses
+            const devices = ['router', 'switch', 'ap', 'pc1', 'pc2', 'pc3', 'laptop', 'phone'];
+            devices.forEach(device => {
+                const statusElement = document.getElementById(`${device}-status`);
+                if (statusElement) {
+                    statusElement.innerHTML = device.includes('pc') || device === 'laptop' || device === 'phone' ? '🟢 Connected' : '🟢 Normal';
+                    statusElement.className = 'text-green-400';
+                }
+            });
+            
+            // Reset visual elements
+            const cables = ['cable1', 'cable2', 'cable3'];
+            cables.forEach(cable => {
+                const element = document.getElementById(cable);
+                if (element) element.setAttribute('stroke', '#FCD34D');
+            });
+            
+            // Reset LEDs
+            const leds = ['router-led', 'switch-led', 'ap-led'];
+            leds.forEach(led => {
+                const element = document.getElementById(led);
+                if (element) element.setAttribute('fill', '#10B981');
+            });
+            
+            // Reset WiFi signal
+            const wifiSignal = document.getElementById('wifi-signal');
+            if (wifiSignal) wifiSignal.setAttribute('stroke', '#10B981');
+        }
+
+        function applyProblemEffects(problem) {
+            // Apply visual changes
+            Object.entries(problem.visualChanges).forEach(([elementId, color]) => {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    if (elementId.includes('cable')) {
+                        element.setAttribute('stroke', color);
+                    } else if (elementId.includes('led')) {
+                        element.setAttribute('fill', color);
+                    } else if (elementId.includes('signal')) {
+                        element.setAttribute('stroke', color);
+                    } else {
+                        element.setAttribute('stroke', color);
+                    }
+                }
+            });
+            
+            // Apply status changes
+            Object.entries(problem.statusChanges).forEach(([statusId, status]) => {
+                const element = document.getElementById(statusId);
+                if (element) {
+                    element.innerHTML = status;
+                    element.className = status.includes('🔴') ? 'text-red-400' : 
+                                      status.includes('🟡') ? 'text-yellow-400' : 'text-green-400';
+                }
+            });
+        }
+
+        function showProblemDescription(problem) {
+            document.getElementById('problem-description').classList.remove('hidden');
+            document.getElementById('problem-text').textContent = problem.description;
+            document.getElementById('problem-symptoms').textContent = problem.symptoms;
+        }
+
+        function showDiagnosisOptions() {
+            const container = document.getElementById('diagnosis-options');
+            const buttonsContainer = document.getElementById('diagnosis-buttons');
+            
+            container.classList.remove('hidden');
+            buttonsContainer.innerHTML = '';
+            
+            // Show only available diagnosis options for current problem
+            const availableOptions = currentProblem.availableDiagnosis || Object.keys(diagnosisOptions);
+            
+            availableOptions.forEach(key => {
+                if (diagnosisOptions[key]) {
+                    const button = document.createElement('button');
+                    button.className = 'w-full text-left bg-gray-800 hover:bg-gray-700 p-3 rounded-lg transition-all border border-gray-600';
+                    button.innerHTML = `<div class="font-medium text-cyan-400">${diagnosisOptions[key]}</div>`;
+                    button.onclick = () => selectDiagnosis(key);
+                    buttonsContainer.appendChild(button);
+                }
+            });
+        }
+
+        function selectDiagnosis(diagnosis) {
+            simulationProgress.totalSteps++;
+            
+            if (diagnosis === currentProblem.correctDiagnosis) {
+                simulationProgress.correctDiagnosis++;
+                addToLog('diagnostic-log', `✅ Diagnosa benar: ${diagnosisOptions[diagnosis]}`, 'text-green-400');
+                showSolutionOptions();
+            } else {
+                addToLog('diagnostic-log', `❌ Diagnosa salah: ${diagnosisOptions[diagnosis]}`, 'text-red-400');
+                addToLog('diagnostic-log', '💡 Coba gunakan tools diagnosa untuk informasi lebih lanjut', 'text-yellow-400');
+            }
+            
+            updateProgress();
+        }
+
+        function showSolutionOptions() {
+            const container = document.getElementById('solution-options');
+            const buttonsContainer = document.getElementById('solution-buttons');
+            
+            container.classList.remove('hidden');
+            buttonsContainer.innerHTML = '';
+            
+            // Show only available solution options for current problem
+            const availableOptions = currentProblem.availableSolutions || Object.keys(solutionOptions);
+            
+            availableOptions.forEach(key => {
+                if (solutionOptions[key]) {
+                    const button = document.createElement('button');
+                    button.className = 'w-full text-left bg-gray-800 hover:bg-gray-700 p-3 rounded-lg transition-all border border-gray-600';
+                    button.innerHTML = `<div class="font-medium text-green-400">${solutionOptions[key]}</div>`;
+                    button.onclick = () => applySolution(key);
+                    buttonsContainer.appendChild(button);
+                }
+            });
+        }
+
+        function applySolution(solution) {
+            simulationProgress.totalSteps++;
+            
+            if (solution === currentProblem.correctSolution) {
+                simulationProgress.problemsSolved++;
+                addToLog('diagnostic-log', `🎉 Masalah berhasil diselesaikan!`, 'text-green-400');
+                addToLog('diagnostic-log', `✅ Solusi: ${solutionOptions[solution]}`, 'text-green-400');
+                
+                // Reset to normal state
+                resetNetworkStatus();
+                
+                // Hide problem description and options
+                document.getElementById('problem-description').classList.add('hidden');
+                document.getElementById('diagnosis-options').classList.add('hidden');
+                document.getElementById('solution-options').classList.add('hidden');
+                
+                currentProblem = null;
+            } else {
+                addToLog('diagnostic-log', `❌ Solusi tidak tepat: ${solutionOptions[solution]}`, 'text-red-400');
+                addToLog('diagnostic-log', '💡 Masalah masih belum teratasi, coba solusi lain', 'text-yellow-400');
+            }
+            
+            updateProgress();
+        }
+
+        function runDiagnosticTool(tool) {
+            simulationProgress.toolsUsed++;
+            simulationProgress.totalSteps++;
+            
+            const toolNames = {
+                'ping': 'Ping Test',
+                'traceroute': 'Traceroute',
+                'portscan': 'Port Scan',
+                'wifiscan': 'WiFi Scan',
+                'cabletest': 'Cable Test',
+                'bandwidth': 'Bandwidth Test'
+            };
+            
+            addToLog('diagnostic-log', `🛠️ Menjalankan ${toolNames[tool]}...`, 'text-blue-400');
+            
+            setTimeout(() => {
+                if (currentProblem && currentProblem.diagnosticClues[tool]) {
+                    addToLog('diagnostic-log', `📊 ${currentProblem.diagnosticClues[tool]}`, 'text-yellow-400');
+                } else {
+                    // Default responses for tools when no problem or no specific clue
+                    const defaultResponses = {
+                        'ping': '✅ Ping successful: 64 bytes from 192.168.1.1: time=1ms',
+                        'traceroute': '🛤️ Route trace completed: 3 hops to destination',
+                        'portscan': '🔍 Port scan: Common ports open (22, 80, 443)',
+                        'wifiscan': '📡 WiFi scan: 5 networks detected, channel 6 recommended',
+                        'cabletest': '🔌 Cable test: All pairs OK, length 15m',
+                        'bandwidth': '📊 Bandwidth test: 95 Mbps down / 45 Mbps up'
+                    };
+                    addToLog('diagnostic-log', defaultResponses[tool], 'text-green-400');
+                }
+                updateProgress();
+            }, 1000);
+        }
+
+        function updateProgress() {
+            document.getElementById('problems-solved').textContent = simulationProgress.problemsSolved;
+            document.getElementById('correct-diagnosis').textContent = simulationProgress.correctDiagnosis;
+            document.getElementById('tools-used').textContent = simulationProgress.toolsUsed;
+            
+            // Calculate efficiency (correct actions / total actions)
+            const efficiency = simulationProgress.totalSteps > 0 ? 
+                Math.round(((simulationProgress.correctDiagnosis + simulationProgress.problemsSolved) / simulationProgress.totalSteps) * 100) : 100;
+            document.getElementById('efficiency-score').textContent = efficiency + '%';
+        }
+
+        function addToLog(logId, message, className = 'text-gray-300') {
+            const log = document.getElementById(logId);
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `text-sm ${className}`;
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            log.appendChild(logEntry);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // Quiz functions
+        async function startQuiz() {
+            const name = document.getElementById('student-name').value.trim();
+            const password = document.getElementById('quiz-password').value.trim();
+            
+            if (!name) {
+                showError('Nama lengkap harus diisi!');
+                return;
+            }
+            
+            if (!password) {
+                showError('Password quiz harus diisi!');
+                return;
+            }
+            
+            // Show loading state
+            const loginButton = document.querySelector('button[onclick="startQuiz()"]');
+            const originalText = loginButton.innerHTML;
+            loginButton.innerHTML = '⏳ Memvalidasi...';
+            loginButton.disabled = true;
+            
+            // Validate password with Google Sheets
+            try {
+                console.log('🔐 Memvalidasi password dengan Google Sheets...');
+                
+                const response = await fetch(GOOGLE_SHEETS_URL + '?action=getPassword', {
+                    method: 'GET',
+                    mode: 'cors',
+                    headers: {
+                        'Accept': 'application/json',
+                    }
+                });
+                
+                console.log('📡 Response status:', response.status);
+                console.log('📡 Response headers:', Object.fromEntries(response.headers.entries()));
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('📋 Password validation response:', data);
+                console.log('📋 Full server data:', JSON.stringify(data, null, 2));
+                
+                if (!data.success) {
+                    throw new Error(data.message || 'Gagal mengambil password dari server');
+                }
+                
+                const correctPassword = data.login_quiz || data.password;
+                // Pastikan mengambil waktu limit dengan benar
+                const serverTimeLimit = parseInt(data.waktu_limit_soal) || 15;
+                
+                console.log('🔑 Password dari server:', correctPassword);
+                console.log('🔑 Password yang dimasukkan:', password);
+                console.log('⏱️ Raw waktu_limit_soal dari server:', data.waktu_limit_soal);
+                console.log('⏱️ Parsed waktu limit:', serverTimeLimit, 'detik');
+                
+                if (password !== correctPassword) {
+                    showError('Password quiz salah! Silakan periksa kembali.');
+                    return;
+                }
+                
+                // CRITICAL: Update global time limit variables
+                questionTimeLimit = serverTimeLimit;
+                timeRemaining = serverTimeLimit;
+                
+                console.log('✅ Password valid, memulai quiz...');
+                console.log('⏱️ UPDATED questionTimeLimit to:', questionTimeLimit, 'detik');
+                console.log('⏱️ UPDATED timeRemaining to:', timeRemaining, 'detik');
+                
+                if (quizCompleted) {
+                    showError('Quiz sudah pernah dikerjakan!');
+                    return;
+                }
+                
+                studentName = name;
+                document.getElementById('quiz-student-name').textContent = name;
+                
+                // Generate random 10 questions from 35 questions
+                quizData = getRandomQuestions(allQuestions, 10);
+                currentQuestionIndex = 0;
+                userAnswers = new Array(10).fill(-1);
+                
+                document.getElementById('quiz-login').classList.add('hidden');
+                document.getElementById('quiz-content').classList.remove('hidden');
+                
+                // Update timer display BEFORE showing first question
+                document.getElementById('timer-display').textContent = questionTimeLimit;
+                console.log('⏱️ Timer display updated to:', questionTimeLimit);
+                
+                displayQuestion();
+                
+            } catch (error) {
+                console.error('❌ Error validating password:', error);
+                showError(`Gagal terhubung ke server: ${error.message}`);
+            } finally {
+                // Reset button state
+                loginButton.innerHTML = originalText;
+                loginButton.disabled = false;
+            }
+        }
+
+        function getRandomQuestions(questions, count) {
+            const shuffled = [...questions].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('login-error');
+            errorDiv.textContent = message;
+            errorDiv.classList.remove('hidden');
+            setTimeout(() => errorDiv.classList.add('hidden'), 3000);
+        }
+
+        function displayQuestion() {
+            const question = quizData[currentQuestionIndex];
+            document.getElementById('question-text').textContent = `${currentQuestionIndex + 1}. ${question.question}`;
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'flex items-center space-x-3 p-3 bg-gray-800 rounded-lg hover:bg-gray-700 cursor-pointer transition-all';
+                optionDiv.onclick = () => selectAnswer(index);
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = 'answer';
+                radio.value = index;
+                radio.className = 'text-cyan-400';
+                radio.checked = userAnswers[currentQuestionIndex] === index;
+                
+                const label = document.createElement('label');
+                label.textContent = option;
+                label.className = 'flex-1 cursor-pointer';
+                
+                optionDiv.appendChild(radio);
+                optionDiv.appendChild(label);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Update navigation buttons
+            document.getElementById('next-btn').classList.toggle('hidden', currentQuestionIndex === 9);
+            document.getElementById('submit-btn').classList.toggle('hidden', currentQuestionIndex !== 9);
+            
+            // Start timer for this question
+            startQuestionTimer();
+        }
+
+        function startQuestionTimer() {
+            // CRITICAL: Always use the updated questionTimeLimit from server
+            timeRemaining = questionTimeLimit;
+            updateTimerDisplay();
+            
+            console.log(`⏱️ Starting timer for question ${currentQuestionIndex + 1}`);
+            console.log(`⏱️ Using questionTimeLimit: ${questionTimeLimit} seconds`);
+            console.log(`⏱️ timeRemaining set to: ${timeRemaining} seconds`);
+            
+            // Clear any existing timer first
+            if (questionTimer) {
+                clearInterval(questionTimer);
+            }
+            
+            questionTimer = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                
+                if (timeRemaining <= 0) {
+                    clearInterval(questionTimer);
+                    console.log(`⏰ Time's up for question ${currentQuestionIndex + 1}`);
+                    // Auto advance to next question if no answer selected
+                    if (userAnswers[currentQuestionIndex] === -1) {
+                        // Mark as wrong (no answer selected)
+                        userAnswers[currentQuestionIndex] = -1;
+                    }
+                    autoAdvanceQuestion();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const timerElement = document.getElementById('timer-display');
+            timerElement.textContent = timeRemaining;
+            
+            // Change color based on percentage of time remaining
+            const percentageRemaining = (timeRemaining / questionTimeLimit) * 100;
+            
+            if (percentageRemaining <= 25) { // Last 25% of time
+                timerElement.className = 'text-red-500 font-bold';
+            } else if (percentageRemaining <= 50) { // Last 50% of time
+                timerElement.className = 'text-yellow-500 font-bold';
+            } else {
+                timerElement.className = 'text-green-500 font-bold';
+            }
+        }
+
+        function autoAdvanceQuestion() {
+            if (currentQuestionIndex < 9) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                submitQuiz();
+            }
+        }
+
+        function stopQuestionTimer() {
+            if (questionTimer) {
+                clearInterval(questionTimer);
+                questionTimer = null;
+            }
+        }
+
+        function selectAnswer(answerIndex) {
+            userAnswers[currentQuestionIndex] = answerIndex;
+            
+            // Update radio buttons
+            const radios = document.querySelectorAll('input[name="answer"]');
+            radios.forEach((radio, index) => {
+                radio.checked = index === answerIndex;
+            });
+        }
+
+        function nextQuestion() {
+            stopQuestionTimer();
+            
+            if (currentQuestionIndex < 9) {
+                currentQuestionIndex++;
+                displayQuestion();
+            }
+        }
+
+        async function submitQuiz() {
+            stopQuestionTimer();
+            
+            // Calculate score
+            let correctAnswers = 0;
+            quizData.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            const score = Math.round((correctAnswers / 10) * 100);
+            
+            // Show submitting state
+            const submitButton = document.getElementById('submit-btn');
+            const originalText = submitButton.innerHTML;
+            submitButton.innerHTML = '⏳ Menyimpan...';
+            submitButton.disabled = true;
+            
+            // Save to Google Sheets with proper URL encoding
+            let saveSuccess = false;
+            try {
+                console.log('📤 Mengirim data ke Google Sheets:', { name: studentName, score: score });
+                
+                const params = new URLSearchParams();
+                params.append('action', 'submit');
+                params.append('name', studentName);
+                params.append('score', score.toString());
+                
+                const response = await fetch(GOOGLE_SHEETS_URL, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Accept': 'application/json',
+                    },
+                    body: params.toString()
+                });
+                
+                console.log('📡 Response status:', response.status);
+                console.log('📡 Response headers:', Object.fromEntries(response.headers.entries()));
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('📋 Response data:', result);
+                    
+                    if (result.success) {
+                        console.log('✅ Data berhasil disimpan ke Google Sheets');
+                        saveSuccess = true;
+                    } else {
+                        console.error('❌ Error dari server:', result.message || result.error);
+                        throw new Error(result.message || 'Server menolak data');
+                    }
+                } else {
+                    const errorText = await response.text();
+                    console.error('❌ HTTP Error:', response.status, errorText);
+                    throw new Error(`HTTP Error: ${response.status} - ${response.statusText}`);
+                }
+            } catch (error) {
+                console.error('❌ Error menyimpan ke Google Sheets:', error);
+                console.log('💾 Data akan disimpan ke local storage sebagai backup');
+                
+                // Show error notification but continue
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'bg-red-900 bg-opacity-50 p-3 rounded-lg mb-4 text-red-300 text-sm';
+                errorDiv.innerHTML = `⚠️ Gagal menyimpan ke server: ${error.message}<br>📱 Data tersimpan di browser sebagai backup`;
+                document.getElementById('quiz-content').appendChild(errorDiv);
+                
+                setTimeout(() => errorDiv.remove(), 5000);
+            }
+            
+            // Save to local history as backup (always)
+            const quizResult = {
+                name: studentName,
+                score: score,
+                date: new Date().toLocaleDateString('id-ID'),
+                time: new Date().toLocaleTimeString('id-ID'),
+                timestamp: new Date().getTime(),
+                savedToServer: saveSuccess
+            };
+            
+            quizHistory.push(quizResult);
+            localStorage.setItem('quizHistory', JSON.stringify(quizHistory));
+            
+            // Show results
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+            
+            document.getElementById('result-name').textContent = studentName;
+            document.getElementById('result-score').textContent = score;
+            
+            // Set emoji and message based on score
+            let emoji, message;
+            if (score >= 90) {
+                emoji = '🏆';
+                message = 'Luar biasa! Anda menguasai materi dengan sangat baik!';
+            } else if (score >= 80) {
+                emoji = '🎯';
+                message = 'Bagus sekali! Pemahaman Anda tentang jaringan sangat baik!';
+            } else if (score >= 70) {
+                emoji = '👍';
+                message = 'Baik! Anda memahami konsep dasar dengan cukup baik!';
+            } else if (score >= 60) {
+                emoji = '📚';
+                message = 'Cukup baik, tapi masih perlu belajar lebih giat lagi!';
+            } else {
+                emoji = '💪';
+                message = 'Jangan menyerah! Pelajari materi lagi dan coba sekali lagi!';
+            }
+            
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-message').textContent = message;
+            
+            // Add server save status
+            if (saveSuccess) {
+                message += '<br><span class="text-green-400 text-sm">✅ Data tersimpan ke Google Sheets</span>';
+            } else {
+                message += '<br><span class="text-yellow-400 text-sm">📱 Data tersimpan di browser (backup)</span>';
+            }
+            document.getElementById('result-message').innerHTML = message;
+            
+            quizCompleted = true;
+            
+            // Reset button
+            submitButton.innerHTML = originalText;
+            submitButton.disabled = false;
+        }
+
+        function showQuizHistory() {
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-history').classList.remove('hidden');
+            
+            updateHistoryStats();
+            updateHistoryTable();
+        }
+
+        function hideQuizHistory() {
+            document.getElementById('quiz-history').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+        }
+
+        function updateHistoryStats() {
+            const totalAttempts = quizHistory.length;
+            const averageScore = totalAttempts > 0 ? 
+                Math.round(quizHistory.reduce((sum, result) => sum + result.score, 0) / totalAttempts) : 0;
+            const bestScore = totalAttempts > 0 ? 
+                Math.max(...quizHistory.map(result => result.score)) : 0;
+            
+            document.getElementById('total-attempts').textContent = totalAttempts;
+            document.getElementById('average-score').textContent = averageScore;
+            document.getElementById('best-score').textContent = bestScore;
+        }
+
+        function updateHistoryTable() {
+            const tbody = document.getElementById('history-table-body');
+            
+            if (quizHistory.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-gray-400">Belum ada data quiz yang tersimpan</td></tr>';
+                return;
+            }
+            
+            // Sort by timestamp (newest first)
+            const sortedHistory = [...quizHistory].sort((a, b) => b.timestamp - a.timestamp);
+            
+            tbody.innerHTML = sortedHistory.map((result, index) => {
+                const statusClass = result.score >= 80 ? 'text-green-400' : 
+                                  result.score >= 60 ? 'text-yellow-400' : 'text-red-400';
+                const statusText = result.score >= 80 ? '✅ Lulus' : 
+                                 result.score >= 60 ? '⚠️ Cukup' : '❌ Kurang';
+                
+                return `
+                    <tr class="border-b border-gray-700 hover:bg-gray-800">
+                        <td class="py-2 px-4">${index + 1}</td>
+                        <td class="py-2 px-4 text-cyan-400">${result.name}</td>
+                        <td class="py-2 px-4 font-bold ${statusClass}">${result.score}</td>
+                        <td class="py-2 px-4">${result.date}</td>
+                        <td class="py-2 px-4">${result.time}</td>
+                        <td class="py-2 px-4 ${statusClass}">${statusText}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+
+
+        function exportQuizHistory() {
+            if (quizHistory.length === 0) {
+                alert('Tidak ada data untuk diekspor');
+                return;
+            }
+            
+            const csvContent = [
+                'No,Nama,Skor,Tanggal,Waktu,Status',
+                ...quizHistory.map((result, index) => {
+                    const status = result.score >= 80 ? 'Lulus' : 
+                                 result.score >= 60 ? 'Cukup' : 'Kurang';
+                    return `${index + 1},"${result.name}",${result.score},"${result.date}","${result.time}","${status}"`;
+                })
+            ].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `quiz_history_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        async function testConnection() {
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '⏳ Testing...';
+            button.disabled = true;
+            
+            try {
+                console.log('🔗 Testing connection to Google Sheets...');
+                
+                const response = await fetch(GOOGLE_SHEETS_URL + '?action=getPassword', {
+                    method: 'GET',
+                    mode: 'cors',
+                    headers: {
+                        'Accept': 'application/json',
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('🔗 Test connection response:', data);
+                    console.log('🔗 Full response data:', JSON.stringify(data, null, 2));
+                    
+                    if (data.success) {
+                        const timeLimit = parseInt(data.waktu_limit_soal) || 15;
+                        alert('✅ Koneksi ke Google Sheets berhasil!\n\n' + 
+                              `Status: ${response.status} ${response.statusText}\n` +
+                              `Password tersedia: ${data.login_quiz ? 'Ya (' + data.login_quiz + ')' : 'Tidak'}\n` +
+                              `Cell B2 (waktu_limit_soal): ${data.waktu_limit_soal}\n` +
+                              `Parsed time limit: ${timeLimit} detik\n` +
+                              `Current questionTimeLimit: ${questionTimeLimit} detik\n\n` +
+                              `Raw data dari server:\n${JSON.stringify(data, null, 2)}`);
+                    } else {
+                        alert('⚠️ Koneksi berhasil tapi ada masalah:\n' + data.message);
+                    }
+                } else {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+            } catch (error) {
+                console.error('❌ Connection test failed:', error);
+                alert('❌ Gagal terhubung ke Google Sheets:\n' + error.message + 
+                      '\n\nPastikan:\n• URL Apps Script benar\n• Web app sudah di-deploy\n• Permissions sudah diatur');
+            } finally {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }
+        }
+
+        function resetQuiz() {
+            stopQuestionTimer();
+            quizCompleted = false;
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            quizData = [];
+            studentName = '';
+            timeRemaining = questionTimeLimit;
+            
+            document.getElementById('student-name').value = '';
+            document.getElementById('quiz-password').value = '';
+            document.getElementById('quiz-results').classList.add('hidden');
+            document.getElementById('quiz-history').classList.add('hidden');
+            document.getElementById('quiz-login').classList.remove('hidden');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('materi');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96e40788222c4d6f',t:'MTc1NTA0NDI0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
